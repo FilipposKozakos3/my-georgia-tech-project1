@@ -1,8 +1,5 @@
-// Spotify Web API JS Library
-const spotifyApi = new SpotifyWebApi();
-
 // Replace these with your client ID and redirect URI
-const clientId = '8c5780459ddc4881a0915396085ce0b8';
+const clientId = '8c5780459ddc4881a0915396085ce0b8'; // REMOVE THIS BEFORE PUSHING TO PUBLIC REPO
 const redirectUri = 'http://localhost:8000'; // e.g., http://localhost:8000/
 
 // Scopes allow you to request specific data from the user
@@ -13,7 +10,7 @@ const scopes = [
 ];
 
 // Number of top tracks to fetch
-const trackLimit = 3; // Change this variable to adjust the number of top tracks
+const trackLimit = 3;
 
 // Helper function to get the hash parameters from the URL
 function getHashParams() {
@@ -32,32 +29,34 @@ const params = getHashParams();
 const accessToken = params.access_token;
 
 if (accessToken) {
-    // Set the access token for the Spotify API
-    spotifyApi.setAccessToken(accessToken);
+    // Fetch the user's top tracks using the Spotify API with raw fetch
+    fetch('https://api.spotify.com/v1/me/top/tracks?limit=' + trackLimit, {
+        headers: {
+            'Authorization': 'Bearer ' + accessToken
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        const tracks = data.items;
+        let trackInfoHTML = '';
 
-    // Fetch the user's top tracks
-    spotifyApi.getMyTopTracks({ limit: trackLimit })
-        .then(function (data) {
-            const tracks = data.items;
-            let trackInfoHTML = '';
+        if (tracks.length > 0) {
+            tracks.forEach(track => {
+                trackInfoHTML += `
+                    <div class="track">
+                        <h2>${track.name}</h2>
+                        <p>by ${track.artists.map(artist => artist.name).join(', ')}</p>
+                        <iframe src="https://open.spotify.com/embed/track/${track.id}" width="300" height="80" frameborder="0" allowtransparency="true" allow="encrypted-media"></iframe>
+                    </div>
+                    <br>`;
+            });
 
-            if (tracks.length > 0) {
-                tracks.forEach(track => {
-                    trackInfoHTML += `
-                        <div class="track">
-                            <h2>${track.name}</h2>
-                            <p>by ${track.artists.map(artist => artist.name).join(', ')}</p>
-                            <iframe src="https://open.spotify.com/embed/track/${track.id}" width="300" height="80" frameborder="0" allowtransparency="true" allow="encrypted-media"></iframe>
-                        </div>
-                        <br>`;
-                });
-
-                document.getElementById('trackInfo').innerHTML = trackInfoHTML;
-            }
-        })
-        .catch(function (err) {
-            console.error('Something went wrong!', err);
-        });
+            document.getElementById('trackInfo').innerHTML = trackInfoHTML;
+        }
+    })
+    .catch(err => {
+        console.error('Something went wrong!', err);
+    });
 } else {
     // If there's no access token, redirect to Spotify's authorization page
     document.getElementById('loginBtn').addEventListener('click', function () {
