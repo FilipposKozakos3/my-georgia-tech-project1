@@ -6,13 +6,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/x-icon" href="{% static 'favicon.ico' %}">
-    <script src="{% static 'MainSite/scripts.js' %}"></script>
-    <link rel="stylesheet" href="{% static 'MainSite/styles.css' %}">
     <title>Melody Mixer</title>
+    <link rel="stylesheet" href="{% static 'MainSite/styles.css' %}">
+    <link
+            rel="shortcut icon"
+            type="image/png"
+            href="{% static '/favicon.ico' %}"
+        />
 </head>
 <body>
-    <h1>Hello, World!</h1>
-    <button onclick="greet()">Click Me</button>
+    <h1>Melody Mixer</h1>
+    <p>Click the button below to authorize with Spotify and see your top track.</p>
+    <button id="loginBtn">Login with Spotify</button>
+    <div id="trackInfo"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/spotify-web-api-js/1.5.2/spotify-web-api.min.js"></script>
+    <script src="{% static 'MainSite/scripts.js' %}"></script>
 </body>
 </html>
