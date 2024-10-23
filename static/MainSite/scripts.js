@@ -12,6 +12,9 @@ const scopes = [
     'user-read-email'
 ];
 
+// Number of top tracks to fetch
+const trackLimit = 3; // Change this variable to adjust the number of top tracks
+
 // Helper function to get the hash parameters from the URL
 function getHashParams() {
     const hash = window.location.hash.substring(1);
@@ -33,15 +36,23 @@ if (accessToken) {
     spotifyApi.setAccessToken(accessToken);
 
     // Fetch the user's top tracks
-    spotifyApi.getMyTopTracks({ limit: 1 })
+    spotifyApi.getMyTopTracks({ limit: trackLimit })
         .then(function (data) {
-            const track = data.items[0];
-            if (track) {
-                document.getElementById('trackInfo').innerHTML = `
-                    <h2>${track.name}</h2>
-                    <p>by ${track.artists.map(artist => artist.name).join(', ')}</p>
-                    <iframe src="https://open.spotify.com/embed/track/${track.id}" width="300" height="80" frameborder="0" allowtransparency="true" allow="encrypted-media"></iframe>
-                `;
+            const tracks = data.items;
+            let trackInfoHTML = '';
+
+            if (tracks.length > 0) {
+                tracks.forEach(track => {
+                    trackInfoHTML += `
+                        <div class="track">
+                            <h2>${track.name}</h2>
+                            <p>by ${track.artists.map(artist => artist.name).join(', ')}</p>
+                            <iframe src="https://open.spotify.com/embed/track/${track.id}" width="300" height="80" frameborder="0" allowtransparency="true" allow="encrypted-media"></iframe>
+                        </div>
+                        <br>`;
+                });
+
+                document.getElementById('trackInfo').innerHTML = trackInfoHTML;
             }
         })
         .catch(function (err) {
