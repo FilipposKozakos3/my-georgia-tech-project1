@@ -38,6 +38,9 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'MainSite', # Added by Alex Jenkins
+    'django.contrib.sites',  # Required for Django Allauth
+    'allauth', # Required for Django Allauth
+    'allauth.account', # Required for Django Allauth
 ]
 
 MIDDLEWARE = [
@@ -123,3 +126,7 @@ STATICFILES_DIRS = [BASE_DIR / "static"]
 # https://docs.djangoproject.com/en/5.1/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+#Configure Allauth
+ACCOUNT_EMAIL_VERIFICATION = 'mandatory'
+ACCOUNT_EMAIL_REQUIRED = True
