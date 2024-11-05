@@ -15,8 +15,7 @@
         <div class="header">
             <a href="/">Home</a>
             <a href="/generate">Generate</a>
-            <a href="/link">Link</a>
-            <a href="/accounts/">account</a>
+            <a href="/profile">account</a>
         </div>
         {% block body %}
             {% if messages %}
@@ -31,10 +30,16 @@
                 <strong>{% trans "Menu:" %}</strong>
                 <ul>
                     {% if user.is_authenticated %}
+                        {% url 'user_wraps' as wraps_url_ %}
+                        {% if wraps_url_ %}
+                            <li>
+                                <a href="{{ wraps_url_ }}">{% trans "Show all past Wraps" %}</a>
+                            </li>
+                        {% endif %}
                         {% url 'link' as link_url_ %}
                         {% if link_url_ %}
                             <li>
-                                <a href="{{ link_url_ }}">{% trans "Link to Spotify" %}</a>
+                                <a href="{{ link_url_ }}">{% trans "Manage Link With Spotify Account" %}</a>
                             </li>
                         {% endif %}
                         {% url 'account_email' as email_url_ %}

@@ -8,6 +8,7 @@ urlpatterns = [
     path('link/', views.link, name='link'),
     path('delete/', DeleteUserView.as_view(), name='delete_user'),
     path('profile/', views.profile, name='user_profile'),
+    path('wraps/', views.wraps, name='user_wraps'),
     path('save_wrap/', views.save_wrap, name='save_wrap'),
     path('save_accessToken/', views.save_accessToken, name='save_accessToken'),
     path('reset_accessToken/', views.reset_accessToken, name='reset_accessToken'),

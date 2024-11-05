@@ -31,6 +31,10 @@ def link(request):
 def profile(request):
      return render(request, 'profile.html')
 
+@login_required
+def wraps(request):
+     return render(request, 'wraps.html')
+
 
 class DeleteUserView(LoginRequiredMixin, DeleteView):
      model = User
