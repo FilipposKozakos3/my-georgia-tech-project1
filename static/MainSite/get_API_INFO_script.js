@@ -30,46 +30,88 @@ function getHashParams() {
 const params = getHashParams();
 const accessToken = params.access_token;
 console.log("Access Token:", accessToken);
-if (accessToken) {
 
-    
-    // Fetch the user's top tracks using the Spotify API with raw fetch
-    fetch('https://api.spotify.com/v1/me/top/tracks?limit=' + trackLimit, {
-        headers: {
-            'Authorization': 'Bearer ' + accessToken
-        }
-    })
-    .then(response => {
-        // Check if response is ok
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status} --- message: ${response.message}`);
-        }
-        return response.json();
-    })
 
-    .then(data => {
-        console.log(data);
-        const tracks = data.items;
-        let trackInfoHTML = '';
+document.getElementById('GenerateBtn').addEventListener('click', function () {
+    if (accessToken) {
+        // Fetch user's top tracks
+        fetch('https://api.spotify.com/v1/me/top/tracks?limit=' + trackLimit, {
+            headers: {
+                'Authorization': 'Bearer ' + accessToken
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            console.log(data);
+            const tracks = data.items;
+            let trackInfoHTML = '';
 
-        if (tracks.length > 0) {
-            tracks.forEach(track => {
-                trackInfoHTML += `
-                    <div class="track">
-                        <h2>${track.name}</h2>
-                        <p>by ${track.artists.map(artist => artist.name).join(', ')}</p>
-                        <iframe src="https://open.spotify.com/embed/track/${track.id}" width="300" height="80" frameborder="0" allowtransparency="true" allow="encrypted-media"></iframe>
-                    </div>
-                    <br>`;
-            });
+            if (tracks.length > 0) {
+                tracks.forEach(track => {
+                    trackInfoHTML += `
+                        <div class="track">
+                            <h2>${track.name}</h2>
+                            <p>by ${track.artists.map(artist => artist.name).join(', ')}</p>
+                            <iframe src="https://open.spotify.com/embed/track/${track.id}" width="300" height="80" frameborder="0" allowtransparency="true" allow="encrypted-media"></iframe>
+                        </div>
+                        <br>`;
+                });
 
-            document.getElementById('trackInfo').innerHTML = trackInfoHTML;
-        }
-    })
-    .catch(err => {
-        console.error('Something went wrong!', err);
-    });
-} else {
+                document.getElementById('trackInfo').innerHTML = trackInfoHTML;
+            }
+
+            // Create new Wrap object
+            const wrapData = {
+                user_profile: null,
+                top_artists: null,
+                top_tracks: data
+            };
+
+            // Fetch user's profile
+            fetch('https://api.spotify.com/v1/me', {
+                headers: {
+                    'Authorization': 'Bearer ' + accessToken
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log(data);
+                wrapData.user_profile = data;
+
+                // Fetch user's top artists
+                fetch('https://api.spotify.com/v1/me/top/artists?limit=' + trackLimit, {
+                    headers: {
+                        'Authorization': 'Bearer ' + accessToken
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    console.log(data);
+                    wrapData.top_artists = data;
+                        
+                    // Save Wrap object to Django backend
+                    fetch('/save_wrap/', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRFToken': '{{ csrf_token|safe }}'
+                        },
+                        body: JSON.stringify(wrapData)
+                    })
+                    .then(response => response.json())
+                    .then(data => console.log(data))
+                    .catch(err => console.error(err));
+                })
+                .catch(err => console.error(err));
+            })
+            .catch(err => console.error(err));
+        })
+        .catch(err => console.error(err));
+    }
+});
+
+
+if(!accessToken) {
     // If there's no access token, redirect to Spotify's authorization page
     document.getElementById('loginBtn').addEventListener('click', function () {
         const authUrl = 'https://accounts.spotify.com/authorize' +
@@ -80,6 +122,18 @@ if (accessToken) {
         window.location = authUrl;
     });
 }
+
+
+    // Make a GET request to the server to retrieve user wraps
+    fetch('/get_wrap/')  // Make sure the URL matches the one in your urls.py
+        .then(response => response.json())  // Parse the JSON response
+        .then(data => {
+            console.log(data);  // Log the data to inspect it
+        })
+        .catch(error => {
+            console.error('Error fetching wraps:', error);
+        });
+        
 
 // Optional: If needed, you can also reload the page to clear the hash after extracting the token
 if (window.location.hash) {

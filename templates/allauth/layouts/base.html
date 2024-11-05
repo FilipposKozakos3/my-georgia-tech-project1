@@ -61,6 +61,12 @@
                                 <a href="{{ usersessions_list_url_ }}">{% trans "Sessions" %}</a>
                             </li>
                         {% endif %}
+                        {% url 'delete_user' as delete_url_ %}
+                        {% if delete_url_ %}
+                            <li>
+                                <a href="{{ delete_url_ }}">{% trans "Delete User" %}</a>
+                            </li>
+                        {% endif %}
                         {% url 'account_logout' as logout_url_ %}
                         {% if logout_url_ %}
                             <li>
