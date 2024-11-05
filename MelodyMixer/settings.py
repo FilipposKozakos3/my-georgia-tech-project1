@@ -51,6 +51,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'allauth.account.middleware.AccountMiddleware',
 ]
 
 ROOT_URLCONF = 'MelodyMixer.urls'
@@ -128,5 +129,17 @@ STATICFILES_DIRS = [BASE_DIR / "static"]
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 #Configure Allauth
-ACCOUNT_EMAIL_VERIFICATION = 'mandatory'
+SITE_ID = 3
+ACCOUNT_EMAIL_VERIFICATION = 'none'
 ACCOUNT_EMAIL_REQUIRED = True
+ACCOUNT_AUTHENTICATED_REDIRECT_URL = '/'  # Redirect after login
+LOGIN_REDIRECT_URL = '/'
+
+#Sending Email for SignUp
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'  # Using SMTP backend
+EMAIL_HOST = 'smtp.gmail.com'  # Gmail SMTP server
+EMAIL_PORT = 587  # Use 587 for TLS (Transport Layer Security)
+EMAIL_USE_TLS = True  # TLS encryption
+EMAIL_HOST_USER = 'wrappedyearround@gmail.com'  # Your Gmail address
+EMAIL_HOST_PASSWORD = 'Cs2340Team34'  # Your Gmail password or app-specific password
+# DEFAULT_FROM_EMAIL = 'wrappedyearround@gmail.com'  # Default email address to use for sending
