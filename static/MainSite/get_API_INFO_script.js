@@ -1,6 +1,6 @@
 // Replace these with your client ID and redirect URI
 //const clientId = '8c5780459ddc4881a0915396085ce0b8'; // REMOVE THIS BEFORE PUSHING TO PUBLIC REPO
-const clientId = 'cb674e12b17446e48403ead881e48763';
+const clientId = 'cb674e12b17446e48403ead881e48763'; //Client ID made by Rit to work 
 const redirectUri = 'http://localhost:8000/link'; // e.g., http://localhost:8000/
 
 // Scopes allow you to request specific data from the user
