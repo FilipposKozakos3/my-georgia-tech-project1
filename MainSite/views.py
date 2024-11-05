@@ -20,8 +20,17 @@ def index(request):
 def generate(request):
      return render(request, 'generate.html')
 
+@login_required
 def link(request):
-     return render(request, 'link.html')
+     print(request.user.profile.accessToken)
+     print("view requested")
+     if request.user.profile.accessToken == None:
+          return render(request, 'link.html')
+     return render(request, 'unlink.html')
+
+def profile(request):
+     return render(request, 'profile.html')
+
 
 class DeleteUserView(LoginRequiredMixin, DeleteView):
      model = User
@@ -49,7 +58,8 @@ class DeleteUserView(LoginRequiredMixin, DeleteView):
         context = super().get_context_data(**kwargs)
         context['user'] = self.request.user
         return context
- 
+
+@login_required
 @csrf_exempt    
 def save_wrap(request):
     if request.method == 'POST':
@@ -60,6 +70,28 @@ def save_wrap(request):
         return JsonResponse({'message': 'Wrap saved successfully'})
     return JsonResponse({'message': 'Invalid request'}, status=400)
 
+@login_required
+@csrf_exempt   
+def save_accessToken(request):
+    if request.method == 'POST':
+        data = json.loads(request.body)
+        print(request.user.profile.accessToken)
+        request.user.profile.accessToken = data
+        request.user.profile.save()
+        print(request.user.profile.accessToken)
+        return JsonResponse({'message': 'Access Token saved successfully'})
+    return JsonResponse({'message': 'Invalid request'}, status=400)
+
+
+@login_required
+@csrf_exempt   
+def reset_accessToken(request):
+    if request.method == 'POST':
+        request.user.profile.accessToken = None
+        request.user.profile.save()
+        return JsonResponse({'message': 'Access Token reset successfully'})
+    return JsonResponse({'message': 'Invalid request'}, status=400)
+
 
 @login_required
 def get_user_wraps(request):
@@ -67,3 +99,10 @@ def get_user_wraps(request):
     wraps = user_profile.wraps.all()
     serialized_wraps = [wrap.serialize() for wrap in wraps]
     return JsonResponse({'wraps': serialized_wraps})
+
+@login_required
+def get_user_accessToken(request):
+    user_profile = request.user.profile
+    accessToken = user_profile.accessToken
+    print(request.user.profile.accessToken)
+    return JsonResponse({'accessToken': accessToken})

@@ -105,7 +105,7 @@ button:hover {
 }
 
 .slide{
-    height: 30vw;
-    width: 20vw;
+    height: calc(500px + 12vw);
+    width: calc(375px + 9vw);
     border: 1px solid white;
 }

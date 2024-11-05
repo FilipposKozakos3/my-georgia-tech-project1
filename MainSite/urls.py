@@ -5,8 +5,12 @@ from .views import DeleteUserView
 urlpatterns = [
     path('', views.index),
     path('generate/', views.generate),
-    path('link/', views.link),
+    path('link/', views.link, name='link'),
     path('delete/', DeleteUserView.as_view(), name='delete_user'),
+    path('profile/', views.profile, name='user_profile'),
     path('save_wrap/', views.save_wrap, name='save_wrap'),
+    path('save_accessToken/', views.save_accessToken, name='save_accessToken'),
+    path('reset_accessToken/', views.reset_accessToken, name='reset_accessToken'),
     path('get_wrap/', views.get_user_wraps, name='get_wrap'),
+    path('get_accessToken/', views.get_user_accessToken, name='get_accessToken'),
 ]
