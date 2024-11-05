@@ -6,3 +6,8 @@ from django.contrib import messages
 def index(request):
     return render(request, 'index.html')
 
+def generate(request):
+     return render(request, 'generate.html')
+
+def link(request):
+     return render(request, 'link.html')
