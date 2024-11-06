@@ -1,16 +1,17 @@
 // Replace these with your client ID and redirect URI
-const clientId = '8c5780459ddc4881a0915396085ce0b8'; // REMOVE THIS BEFORE PUSHING TO PUBLIC REPO
-const redirectUri = 'http://localhost:8000'; // e.g., http://localhost:8000/
+//const clientId = '8c5780459ddc4881a0915396085ce0b8'; // REMOVE THIS BEFORE PUSHING TO PUBLIC REPO
+const clientId = 'cb674e12b17446e48403ead881e48763'; //Client ID made by Rit to work 
+const redirectUri = 'http://localhost:8000/link'; // e.g., http://localhost:8000/
 
 // Scopes allow you to request specific data from the user
 const scopes = [
     'user-top-read',
     'user-read-private',
-    'user-read-email'
+    'user-read-email',
 ];
 
-// Number of top tracks to fetch
-const trackLimit = 3;
+
+
 
 // Helper function to get the hash parameters from the URL
 function getHashParams() {
@@ -26,38 +27,26 @@ function getHashParams() {
 
 // Get the access token from the URL after redirect
 const params = getHashParams();
-const accessToken = params.access_token;
-
-if (accessToken) {
-    // Fetch the user's top tracks using the Spotify API with raw fetch
-    fetch('https://api.spotify.com/v1/me/top/tracks?limit=' + trackLimit, {
+var accessToken = params.access_token;
+console.log("Access Token:", accessToken);
+if(accessToken) {
+    fetch('/save_accessToken/', {
+        method: 'POST',
         headers: {
-            'Authorization': 'Bearer ' + accessToken
-        }
+            'Content-Type': 'application/json',
+            'X-CSRFToken': '{{ csrf_token|safe }}'
+        },
+        body: JSON.stringify(accessToken)
     })
     .then(response => response.json())
     .then(data => {
-        const tracks = data.items;
-        let trackInfoHTML = '';
-
-        if (tracks.length > 0) {
-            tracks.forEach(track => {
-                trackInfoHTML += `
-                    <div class="track">
-                        <h2>${track.name}</h2>
-                        <p>by ${track.artists.map(artist => artist.name).join(', ')}</p>
-                        <iframe src="https://open.spotify.com/embed/track/${track.id}" width="300" height="80" frameborder="0" allowtransparency="true" allow="encrypted-media"></iframe>
-                    </div>
-                    <br>`;
-            });
-
-            document.getElementById('trackInfo').innerHTML = trackInfoHTML;
-        }
+        console.log(data)
+        location.reload();  // Refresh the page once the fetch is complete
     })
-    .catch(err => {
-        console.error('Something went wrong!', err);
-    });
-} else {
+    .catch(err => console.error(err));
+}
+
+if(!accessToken) {
     // If there's no access token, redirect to Spotify's authorization page
     document.getElementById('loginBtn').addEventListener('click', function () {
         const authUrl = 'https://accounts.spotify.com/authorize' +
@@ -73,3 +62,4 @@ if (accessToken) {
 if (window.location.hash) {
     history.replaceState(null, null, redirectUri); // Clear the hash from the URL
 }
+

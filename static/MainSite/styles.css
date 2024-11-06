@@ -103,3 +103,9 @@ button:hover {
 .darkmode #theme-switch svg:last-child{
     display: block;
 }
+
+.slide{
+    height: calc(500px + 12vw);
+    width: calc(375px + 9vw);
+    border: 1px solid white;
+}

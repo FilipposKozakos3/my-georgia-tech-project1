@@ -9,8 +9,9 @@ https://docs.djangoproject.com/en/5.1/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.1/ref/settings/
 """
-
+import os
 from pathlib import Path
+
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -38,6 +39,9 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'MainSite', # Added by Alex Jenkins
+    'django.contrib.sites',  # Required for Django Allauth
+    'allauth', # Required for Django Allauth
+    'allauth.account', # Required for Django Allauth
 ]
 
 MIDDLEWARE = [
@@ -48,6 +52,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'allauth.account.middleware.AccountMiddleware',
 ]
 
 ROOT_URLCONF = 'MelodyMixer.urls'
@@ -55,7 +60,7 @@ ROOT_URLCONF = 'MelodyMixer.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [os.path.join(BASE_DIR, 'templates')],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -123,3 +128,19 @@ STATICFILES_DIRS = [BASE_DIR / "static"]
 # https://docs.djangoproject.com/en/5.1/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+#Configure Allauth
+SITE_ID = 3
+ACCOUNT_EMAIL_VERIFICATION = 'none'
+ACCOUNT_EMAIL_REQUIRED = True
+ACCOUNT_AUTHENTICATED_REDIRECT_URL = '/'  # Redirect after login
+LOGIN_REDIRECT_URL = '/'
+
+#Sending Email for SignUp
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'  # Using SMTP backend
+EMAIL_HOST = 'smtp.gmail.com'  # Gmail SMTP server
+EMAIL_PORT = 587  # Use 587 for TLS (Transport Layer Security)
+EMAIL_USE_TLS = True  # TLS encryption
+EMAIL_HOST_USER = 'wrappedyearround@gmail.com'  # Your Gmail address
+EMAIL_HOST_PASSWORD = 'Cs2340Team34'  # Your Gmail password or app-specific password
+# DEFAULT_FROM_EMAIL = 'wrappedyearround@gmail.com'  # Default email address to use for sending

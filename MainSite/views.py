@@ -1,4 +1,112 @@
 from django.shortcuts import render
+from django.contrib.auth.models import User
+from django.shortcuts import render, redirect
+from django.contrib import messages
+from django.urls import reverse_lazy
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.views.generic import DeleteView
+from allauth.account.views import LogoutView
+from django.contrib.auth.models import User
+from django.http import JsonResponse
+from .models import Wrap
+from django.views.decorators.csrf import csrf_exempt
+import json
+from django.contrib.auth.decorators import login_required
+
 
 def index(request):
     return render(request, 'index.html')
+
+def generate(request):
+     return render(request, 'generate.html')
+
+@login_required
+def link(request):
+     print(request.user.profile.accessToken)
+     print("view requested")
+     if request.user.profile.accessToken == None:
+          return render(request, 'link.html')
+     return render(request, 'unlink.html')
+
+def profile(request):
+     return render(request, 'profile.html')
+
+@login_required
+def wraps(request):
+     return render(request, 'wraps.html')
+
+
+class DeleteUserView(LoginRequiredMixin, DeleteView):
+     model = User
+     success_url = reverse_lazy('account_login')
+     template_name = 'account/userDelete.html'
+     success_message = "Your account has been deleted."
+
+     def get_object(self, queryset=None):
+          return self.request.user
+    
+     def delete(self, request, *args, **kwargs):
+          # Delete the user's account
+          try:
+               user = self.get_object()
+               user.is_active = False
+               user.save()
+               messages.success(request, self.success_message)
+          except Exception as e:
+               messages.error(request, "Error deleting account.")
+
+          # Log out the user
+          return LogoutView.as_view()(request)
+
+     def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['user'] = self.request.user
+        return context
+
+@login_required
+@csrf_exempt    
+def save_wrap(request):
+    if request.method == 'POST':
+        data = json.loads(request.body)
+        wrap = Wrap.deserialize(data)
+        wrap.save()
+        request.user.profile.wraps.add(wrap)
+        return JsonResponse({'message': 'Wrap saved successfully'})
+    return JsonResponse({'message': 'Invalid request'}, status=400)
+
+@login_required
+@csrf_exempt   
+def save_accessToken(request):
+    if request.method == 'POST':
+        data = json.loads(request.body)
+        print(request.user.profile.accessToken)
+        request.user.profile.accessToken = data
+        request.user.profile.save()
+        print(request.user.profile.accessToken)
+        return JsonResponse({'message': 'Access Token saved successfully'})
+    return JsonResponse({'message': 'Invalid request'}, status=400)
+
+
+@login_required
+@csrf_exempt   
+def reset_accessToken(request):
+    if request.method == 'POST':
+        request.user.profile.accessToken = None
+        request.user.profile.save()
+        return JsonResponse({'message': 'Access Token reset successfully'})
+    return JsonResponse({'message': 'Invalid request'}, status=400)
+
+
+@login_required
+def get_user_wraps(request):
+    user_profile = request.user.profile
+    wraps = user_profile.wraps.all()
+    serialized_wraps = [wrap.serialize() for wrap in wraps]
+    return JsonResponse({'wraps': serialized_wraps})
+
+@login_required
+def get_user_accessToken(request):
+    user_profile = request.user.profile
+    accessToken = user_profile.accessToken
+    print(request.user.profile.accessToken)
+    return JsonResponse({'accessToken': accessToken})
