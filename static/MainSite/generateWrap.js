@@ -46,6 +46,7 @@ document.getElementById('GenerateBtn').addEventListener('click', function () {
 
                     /* populate wrap */
                     document.getElementById('trackInfo').innerHTML = createWrapElement(wrapData);
+                    initializeSlides();
 
                     // Save Wrap object to Django backend
                     fetch('/save_wrap/', {

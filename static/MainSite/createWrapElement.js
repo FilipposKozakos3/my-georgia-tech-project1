@@ -5,6 +5,9 @@ function createWrapElement(wrapData) {
     const artists = wrapData.top_artists.items;
     const userName = wrapData.user_profile.display_name;
 
+    document.getElementById("nextSlide").style.display= "inline-block";
+    document.getElementById("prevSlide").style.display= "inline-block";
+
 
     // Calculate total listening time in minutes
     let totalMinutes = tracks.reduce((sum, track) => sum + track.duration_ms / 60000, 0).toFixed(2);
@@ -25,31 +28,50 @@ function createWrapElement(wrapData) {
     return element;
 }
 
-// Change as needed
-const length_slides = 9;
-var currSlide = 0;
 
-function hideSlides(){
-    for(let j = 0; j++; j<length_slides){
-        Document.getElementbyId(`${currSlide}`).style.display = "none";
+// Handle slide navigation
+document.addEventListener('DOMContentLoaded', function ()  {
+    // Change as needed
+    const length_slides = 9;
+    var currSlide = 0;
+
+    window.initializeSlides = function() {
+        for(let j = 1; j<length_slides; j++){
+            const slide = document.getElementById(`${j}`);
+            if (slide) {
+                slide.style.display = "none";
+            }
+        }
     }
-}
-function nextSlide(){
-    hideSlides();
 
-    currSlide = (currSlide + 1) % length_slides;
+    window.hideSlides = function() {
+        for(let j = 0; j<length_slides; j++){
+            const slide = document.getElementById(`${j}`);
+            if (slide) {
+                slide.style.display = "none";
+            }
+        }
+    }
 
-    document.getElementById(
-        `${currSlide}`,
-    ).style.display = "block";
-}
+    window.nextSlide = function (){
+        hideSlides();
 
-function prevSlide(){
-    hideSlides();
+        currSlide = (currSlide + 1) % length_slides;
 
-    currSlide = (currSlide + length_slides - 1) % length_slides;
+        document.getElementById(
+            `${currSlide}`,
+        ).style.display = "block";
+    }
 
-    document.getElementById(
-        `${currSlide}`,
-    ).style.display = "block";
-}
+    window.prevSlide = function (){
+        hideSlides();
+
+        currSlide = (currSlide + length_slides - 1) % length_slides;
+
+        document.getElementById(
+            `${currSlide}`,
+        ).style.display = "block";
+    }
+});
+
+
