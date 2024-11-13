@@ -74,6 +74,11 @@ button:hover {
     opacity: 0.8;
 }
 
+#flexBox {
+    display: flex;
+    justify-content: center;
+}
+
 #theme-switch{
     height: 50px;
     width: 50px;

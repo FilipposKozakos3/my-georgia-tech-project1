@@ -35,9 +35,17 @@
     </div>
     <h1>Generate a new Wrap!</h1>
     <button id="GenerateBtn">Generate</button>
+
+    <!-- generating and placing html content into the div-->
     <div id="trackInfo"></div>
+    <div id="flexBox">
+        <button id="prevSlide"  onclick="prevSlide()" class="btn btn-secondary">Previous</button>
+        <button id="nextSlide" onclick="nextSlide()" class="btn btn-primary">Next</button>
+    </div>
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/spotify-web-api-js/1.5.2/spotify-web-api.min.js"></script>
     <script src="{% static 'MainSite/generateWrap.js' %}"></script>
+    <script src="{% static 'MainSite/createWrapElement.js' %}"></script>
 
 
     <!--creating a button to toggle the dark mode-->
@@ -59,6 +67,8 @@
         crossorigin="anonymous"></script>
 
 <script>
+    document.getElementById("nextSlide").style.display= "none";
+    document.getElementById("prevSlide").style.display= "none";
     fetch('/get_accessToken/')  // Make sure the URL matches the one in your urls.py
     .then(response => response.json())  // Parse the JSON response
     .then(data => {

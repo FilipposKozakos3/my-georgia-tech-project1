@@ -38,6 +38,18 @@
     <div id="currWrap">
 
     </div>
+
+    <!-- Container for the slides -->
+    <div id="slideContainer">
+        <div id="trackInfo"></div>
+        <div id="flexBox">
+            <button id="prevSlide"  onclick="prevSlide()" class="btn btn-secondary">Previous</button>
+            <button id="nextSlide" onclick="nextSlide()" class="btn btn-primary">Next</button>
+        </div>
+
+    </div>
+
+
     <div id="gridWraps">
 
     </div>
@@ -64,6 +76,8 @@
         crossorigin="anonymous"></script>
 
 <script>
+    document.getElementById("nextSlide").style.display= "none";
+    document.getElementById("prevSlide").style.display= "none";
     function updateCurrWrap(wrapData) {
         console.log(wrapData);
         document.getElementById('currWrap').innerHTML = createWrapElement(wrapData);
@@ -86,9 +100,11 @@
             document.getElementById(name).addEventListener('click', (function(wrap) {
                 return function() {
                     updateCurrWrap(wrap);  // Pass the correct wrap object
+                    initializeSlides();
                 };
             })(wraps[i]));  // Immediately invoke the function and pass wraps[i]
         }
+
     })
     .catch(error => {
         console.error('Error fetching wraps:', error);
