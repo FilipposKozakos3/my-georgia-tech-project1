@@ -1,6 +1,9 @@
 // Number of top tracks to fetch
 const trackLimit = 3;
 
+// from createWrapElement.js we need to import createWrapElement since this is a module
+import { createWrapElement } from './createWrapElement.js';
+
 document.getElementById('GenerateBtn').addEventListener('click', function () {
     if (accessToken) {
         // Fetch user's top tracks
@@ -12,7 +15,6 @@ document.getElementById('GenerateBtn').addEventListener('click', function () {
         .then(response => response.json())
         .then(data => {
             console.log(data);
-            
 
             // Create new Wrap object
             const wrapData = {
@@ -45,8 +47,10 @@ document.getElementById('GenerateBtn').addEventListener('click', function () {
                     console.log(wrapData);
 
                     /* populate wrap */
-                    document.getElementById('trackInfo').innerHTML = createWrapElement(wrapData);
-                    initializeSlides();
+                    createWrapElement(wrapData).then(wrapHTML => {
+                        document.getElementById('trackInfo').innerHTML = wrapHTML;
+                        initializeSlides();
+                    });
 
                     // Save Wrap object to Django backend
                     fetch('/save_wrap/', {
