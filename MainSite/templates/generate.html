@@ -13,6 +13,14 @@
           integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
           crossorigin="anonymous">
 
+    <script type="importmap">
+    {
+        "imports": {
+        "@google/generative-ai": "https://esm.run/@google/generative-ai"
+        }
+    }
+    </script>
+
 
     <title>Melody Mixer</title>
     <link rel="stylesheet" href="{% static 'MainSite/styles.css' %}">
@@ -44,7 +52,7 @@
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/spotify-web-api-js/1.5.2/spotify-web-api.min.js"></script>
-    <script src="{% static 'MainSite/generateWrap.js' %}"></script>
+    <script src="{% static 'MainSite/generateWrap.js' %}" type="module"></script>
     <script src="{% static 'MainSite/createWrapElement.js' %}"></script>
 
 
