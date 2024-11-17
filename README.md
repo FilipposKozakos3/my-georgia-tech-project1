@@ -1,4 +1,4 @@
-# MelodyMixer
+# Melody Mixer
 Fall 2024: Georgia Tech CS-2340, Project 2 - Team #34
 
 ## AI INTRODUCTION UPDATE NOTICE:
@@ -8,12 +8,10 @@ To set an enviornment variable, from the terminal - run the following command:
 <!-- DELETE FROM HERE -->
 TEAM #34 - DELETE THIS LINE BEFORE MAKING REPO PUBLIC!
 
-For demo and testing purposes, this burner API key can be used BEFORE MAKING THIS PUBLIC!
+For demo, development, and testing purposes, this burner API key can be used - BEFORE MAKING THIS PUBLIC!
 ```
 pip install django-environ
-```
-
-```
+pip install django-allauth
 export API_KEY=AIzaSyAJ2yV8eHq8eq-2bcSRqUn8latz1DDy-iw
 ```
 <!-- TO HERE -->
