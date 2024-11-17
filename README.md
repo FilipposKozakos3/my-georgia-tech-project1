@@ -6,7 +6,7 @@ Due to the project's introduction of Google Gemini for AI insights, you now need
 
 To set an enviornment variable, from the terminal - run the following command:
 <!-- DELETE FROM HERE -->
-TEAM #34 - DELETE THIS LINE BEFORE MAKING REPO PUBLIC!
+TEAM #34 - DELETE THESE LINE BEFORE MAKING REPO PUBLIC! (Check readme.md code too)
 
 For demo, development, and testing purposes, this burner API key can be used - BEFORE MAKING THIS PUBLIC!
 ```
