@@ -16,11 +16,11 @@ export API_KEY=AIzaSyAJ2yV8eHq8eq-2bcSRqUn8latz1DDy-iw
 <!-- TO HERE -->
 
 <!-- 
-Uncomment and delete this line to finalize the readme:
+Uncomment this block and delete this line to finalize the readme:
 
 Vist [Google's AI Studio](https://aistudio.google.com/app/apikey) to get your own Gemini API Key:
 ```
-python3 -m pip install -r requiremnents.txt
+python3 -m pip install -r requirements.txt
 ```
 `
 export API_KEY="YourGeminiAPIkey"
