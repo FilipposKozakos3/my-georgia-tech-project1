@@ -12,6 +12,9 @@ from .models import Wrap
 from django.views.decorators.csrf import csrf_exempt
 import json
 from django.contrib.auth.decorators import login_required
+from django.http import JsonResponse
+from django.conf import settings
+from django.views.decorators.csrf import ensure_csrf_cookie
 
 
 def index(request):
@@ -110,3 +113,9 @@ def get_user_accessToken(request):
     accessToken = user_profile.accessToken
     print(request.user.profile.accessToken)
     return JsonResponse({'accessToken': accessToken})
+
+@ensure_csrf_cookie
+def get_api_key(request):
+    if request.user.is_authenticated:  # Optional: Add user authentication check
+        return JsonResponse({'apiKey': settings.API_KEY})
+    return JsonResponse({'error': 'Unauthorized'}, status=401)

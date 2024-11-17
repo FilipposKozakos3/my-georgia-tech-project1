@@ -1,6 +1,7 @@
 from django.urls import path
 from . import views
 from .views import DeleteUserView
+from .views import get_api_key
 
 urlpatterns = [
     path('', views.index),
@@ -14,4 +15,5 @@ urlpatterns = [
     path('reset_accessToken/', views.reset_accessToken, name='reset_accessToken'),
     path('get_wrap/', views.get_user_wraps, name='get_wrap'),
     path('get_accessToken/', views.get_user_accessToken, name='get_accessToken'),
+    path('api/get-api-key/', get_api_key, name='get-api-key'),
 ]

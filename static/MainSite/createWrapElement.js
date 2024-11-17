@@ -1,12 +1,31 @@
 // Import Google Generative AI SDK as a module
 import { GoogleGenerativeAI } from "@google/generative-ai";
 
-// Set up your Gemini API key
-const API_KEY = "AIzaSyAJ2yV8eHq8eq-2bcSRqUn8latz1DDy-iw"; // DO NOT COMMIT TO MAIN
-const genAI = new GoogleGenerativeAI(API_KEY);
-const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+// Global variable for the API key
+let API_KEY;
+// Set up your Gemini API key: https://aistudio.google.com/app/apikey
+let model;
+
+// Function to fetch and set the API key - comment out if you have your own API key, paste below.
+async function setApiKey() {
+    try {
+        const response = await fetch('/api/get-api-key/');
+        const data = await response.json();
+        if (data.apiKey) {
+            console.log('API Key:', data.apiKey);
+            API_KEY = data.apiKey;
+            const genAI = new GoogleGenerativeAI(API_KEY);
+            model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+        } else {
+            console.error('Failed to fetch API key:', data.error);
+        }
+    } catch (error) {
+        console.error('Error fetching API key:', error);
+    }
+}
 
 async function getGeminiResponse(prompt) {
+    await setApiKey(); 
     try {
         const result = await model.generateContent(prompt);  // Use generateContent here
         const geminiText = result.response.text() || "No response from Gemini.";
@@ -29,7 +48,15 @@ async function createWrapElement(wrapData) {
     let totalMinutes = tracks.reduce((sum, track) => sum + track.duration_ms / 60000, 0).toFixed(2);
 
     const prompt = `Summarize this Spotify wrap data for user ${userName}: top genres are ${artists[0].genres[0]}, ${artists[1].genres[0]}, and ${artists[2].genres[0]}. 
-                    Top artist is ${artists[0].name}, top track is ${tracks[0].name}, total listening time is ${totalMinutes} minutes.`;
+                    Top artist is ${artists[0].name}, top track is ${tracks[0].name}, total listening time is ${totalMinutes} minutes.
+                    Additionally, provide a Gemini insight based on this data - what can you infer about this user?
+                    What are some interesting facts or trends you can identify?
+                    Is the user likely to enjoy a specific genre or artist? Why or why not?
+                    What are some recommendations you can provide based on this data?
+                    Output only plain text with no formatting, markdown, or HTML tags. 
+                    You may use line breaks to separate different insights.
+                    Keep the response under 500 characters.
+                    `;
 
     // Wait for the response from Gemini API
     const geminiText = await getGeminiResponse(prompt);

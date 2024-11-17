@@ -1,2 +1,25 @@
 # MelodyMixer
 Fall 2024: Georgia Tech CS-2340, Project 2 - Team #34
+
+## AI INTRODUCTION UPDATE NOTICE:
+Due to the project's introduction of Google Gemini for AI insights, you now need to set an API_KEY enviornment variable.
+
+To set an enviornment variable, from the terminal - run the following command:
+<!-- DELETE FROM HERE -->
+TEAM #34 - DELETE THIS LINE BEFORE MAKING REPO PUBLIC!
+
+For demo and testing purposes, this burner API key can be used BEFORE MAKING THIS PUBLIC!
+
+`
+export API_KEY=AIzaSyAJ2yV8eHq8eq-2bcSRqUn8latz1DDy-iw
+`
+<!-- TO HERE -->
+
+<!-- 
+Uncomment and delete this line to finalize the readme:
+
+Vist [Google's AI Studio](https://aistudio.google.com/app/apikey) to get your own Gemini API Key:
+`
+export API_KEY="YourGeminiAPIkey"
+`
+-->
