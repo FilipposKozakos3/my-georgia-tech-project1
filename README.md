@@ -10,8 +10,7 @@ TEAM #34 - DELETE THESE LINE BEFORE MAKING REPO PUBLIC! (Check readme.md code to
 
 For demo, development, and testing purposes, this burner API key can be used - BEFORE MAKING THIS PUBLIC!
 ```
-pip install django-environ
-pip install django-allauth
+python3 -m pip install -r requiremnents.txt
 export API_KEY=AIzaSyAJ2yV8eHq8eq-2bcSRqUn8latz1DDy-iw
 ```
 <!-- TO HERE -->
@@ -21,7 +20,7 @@ Uncomment and delete this line to finalize the readme:
 
 Vist [Google's AI Studio](https://aistudio.google.com/app/apikey) to get your own Gemini API Key:
 ```
-pip install django-environ
+python3 -m pip install -r requiremnents.txt
 ```
 `
 export API_KEY="YourGeminiAPIkey"
