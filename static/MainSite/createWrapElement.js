@@ -54,8 +54,7 @@ async function createWrapElement(wrapData) {
                     Is the user likely to enjoy a specific genre or artist? Why or why not?
                     What are some recommendations you can provide based on this data?
                     Output only plain text with no formatting, markdown, or HTML tags. 
-                    You may use line breaks to separate different insights.
-                    Keep the response under 500 characters.
+                    Keep the response under 1000 characters, but over 600.
                     `;
 
     // Wait for the response from Gemini API

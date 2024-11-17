@@ -11,6 +11,7 @@ TEAM #34 - DELETE THIS LINE BEFORE MAKING REPO PUBLIC!
 For demo and testing purposes, this burner API key can be used BEFORE MAKING THIS PUBLIC!
 
 `
+pip install django-environ
 export API_KEY=AIzaSyAJ2yV8eHq8eq-2bcSRqUn8latz1DDy-iw
 `
 <!-- TO HERE -->
@@ -20,6 +21,7 @@ Uncomment and delete this line to finalize the readme:
 
 Vist [Google's AI Studio](https://aistudio.google.com/app/apikey) to get your own Gemini API Key:
 `
+pip install django-environ
 export API_KEY="YourGeminiAPIkey"
 `
 -->
