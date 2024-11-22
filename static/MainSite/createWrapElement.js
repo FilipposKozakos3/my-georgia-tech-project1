@@ -1,4 +1,5 @@
 // Import Google Generative AI SDK as a module
+
 import { GoogleGenerativeAI } from "@google/generative-ai";
 
 // Global variable for the API key
@@ -114,3 +115,4 @@ document.addEventListener('DOMContentLoaded', function ()  {
 });
 
 export { createWrapElement, getGeminiResponse};
+//export {getGeminiResponse};

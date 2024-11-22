@@ -24,7 +24,7 @@
 
     
 
-    <!-- Gemini required javascript-->
+    <!-- Gemini required javascript -->
     <script type="importmap">
         {
             "imports": {
@@ -34,6 +34,9 @@
     </script>
 
     <script src="{% static 'MainSite/createWrapElement.js' %}" type="module"></script>
+
+
+   <!--<script src="{% static 'MainSite/createWrapElementDebug.js' %}"></script> -->
 
     <!-- defer: execute the code after the html code has finished loading -->
     <script src="{% static 'MainSite/darkmode.js' %}" defer></script>
@@ -88,7 +91,10 @@
         integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy"
         crossorigin="anonymous"></script>
 
-<script>
+<script type="module">
+    // from createWrapElement.js we need to import createWrapElement since this is a module
+    import { createWrapElement } from '/static/MainSite/createWrapElement.js';
+
     document.getElementById("nextSlide").style.display= "none";
     document.getElementById("prevSlide").style.display= "none";
     function updateCurrWrap(wrapData) {
