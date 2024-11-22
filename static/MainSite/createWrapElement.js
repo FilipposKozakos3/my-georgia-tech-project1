@@ -36,7 +36,7 @@ async function getGeminiResponse(prompt) {
         return "Unable to fetch Gemini response.";
     }
 }
-
+console.log("Reached createWrapElement() function and it is loaded.")
 async function createWrapElement(wrapData) {
     const tracks = wrapData.top_tracks.items;
     const artists = wrapData.top_artists.items;

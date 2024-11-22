@@ -20,7 +20,7 @@ document.getElementById('GenerateBtn').addEventListener('click', function () {
             const wrapData = {
                 user_profile: null,
                 top_artists: null,
-                top_tracks: data
+                top_tracks: data,
             };
 
             // Fetch user's profile
@@ -42,9 +42,7 @@ document.getElementById('GenerateBtn').addEventListener('click', function () {
                 })
                 .then(response => response.json())
                 .then(data => {
-                    console.log(data);
                     wrapData.top_artists = data;
-                    console.log(wrapData);
 
                     /* populate wrap */
                     createWrapElement(wrapData).then(wrapHTML => {
