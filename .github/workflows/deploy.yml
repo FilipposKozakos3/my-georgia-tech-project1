@@ -24,9 +24,9 @@ jobs:
       run: |
         python -m pip install --upgrade pip
         pip install -r requirements.txt
-    - name: Run Tests
+    - name: Run Server
       env: 
         API_KEY: ${{ secrets.API_KEY }}
       run: |
-        python manage.py runserver
-        cloudflared tunnel --url http://localhost:8000
+        nohup python manage.py runserver
+        nohup cloudflared tunnel --url http://localhost:8000
