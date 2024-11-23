@@ -31,7 +31,7 @@ SECRET_KEY = 'django-insecure-4z&3w$quwsl8%&54xo4)=2cblds(nkh!+5s8q(xdbk%6s@bt25
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['trycloudflare.com', 'localhost', '127.0.0.1']
 
 
 # Application definition
