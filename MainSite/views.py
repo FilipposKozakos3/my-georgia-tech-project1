@@ -135,6 +135,7 @@ def get_user_wraps(request):
     user_profile = request.user.profile
     wraps = user_profile.wraps.all()
     serialized_wraps = [wrap.serialize() for wrap in wraps]
+    print(serialized_wraps)
     return JsonResponse({'wraps': serialized_wraps})
 
 @login_required
