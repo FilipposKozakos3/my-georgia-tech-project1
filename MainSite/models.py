@@ -10,7 +10,7 @@ from django.db.models.signals import post_save
 class UserProfile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='profile', unique= True)
     accessToken = models.TextField(blank=True, null=True)
-    refreshToken = models.TextField(blank=True, null=True)  # Changed to TextField
+    refreshToken = models.TextField(blank=True, null=True)
 
     
     def __str__(self):
