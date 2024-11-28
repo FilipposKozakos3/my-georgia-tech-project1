@@ -1,6 +1,6 @@
 from django.shortcuts import render
 from django.contrib.auth.models import User
-from django.shortcuts import render, redirect
+from django.shortcuts import redirect
 from django.contrib import messages
 from django.urls import reverse_lazy
 from django.contrib.auth.mixins import LoginRequiredMixin
@@ -15,7 +15,10 @@ from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
 from django.conf import settings
 from django.views.decorators.csrf import ensure_csrf_cookie
-
+from django.views import View
+from django.contrib.auth.forms import SetPasswordForm
+from django.utils.http import urlsafe_base64_decode
+from django.contrib.auth.tokens import default_token_generator
 
 def index(request):
     return render(request, 'index.html')
@@ -37,6 +40,33 @@ def profile(request):
 @login_required
 def wraps(request):
      return render(request, 'wraps.html')
+
+
+class DirectPasswordResetView(View):
+    def get(self, request, *args, **kwargs):
+        # Render a password reset form
+        form = SetPasswordForm(user=None)
+        return render(request, "account/password_reset_form.html", {"form": form})
+
+    def post(self, request, *args, **kwargs):
+        # Skip email verification and directly allow password reset
+        email = request.POST.get("email")  # Get the email address from the form
+        user = User.objects.filter(email=email).first()  # Use `.filter()` to locate user by email
+        
+        if not user:  # Handle case where no user is found
+            return render(request, "account/password_reset_form.html", {
+                "form": SetPasswordForm(user=None),
+                "error": "No user found with that email address. Please try again."
+            })
+        
+        # Create a password reset form for the identified user
+        form = SetPasswordForm(user, data=request.POST)
+        if form.is_valid():
+            form.save()  # Save the new password for the user
+            return redirect("account_login")  # Redirect to login after success
+        
+        # If form is invalid, re-render the template with errors
+        return render(request, "account/password_reset_form.html", {"form": form})
 
 
 class DeleteUserView(LoginRequiredMixin, DeleteView):
@@ -105,6 +135,7 @@ def get_user_wraps(request):
     user_profile = request.user.profile
     wraps = user_profile.wraps.all()
     serialized_wraps = [wrap.serialize() for wrap in wraps]
+    print(serialized_wraps)
     return JsonResponse({'wraps': serialized_wraps})
 
 @login_required

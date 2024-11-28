@@ -1,41 +1,3 @@
-// Import Google Generative AI SDK as a module
-import { GoogleGenerativeAI } from "@google/generative-ai";
-
-// Global variable for the API key
-let API_KEY;
-// Set up your Gemini API key: https://aistudio.google.com/app/apikey
-let model;
-
-// Function to fetch and set the API key - comment out if you have your own API key, paste below.
-async function setApiKey() {
-    try {
-        const response = await fetch('/api/get-api-key/');
-        const data = await response.json();
-        if (data.apiKey) {
-            console.log('API Key:', data.apiKey);
-            API_KEY = data.apiKey;
-            const genAI = new GoogleGenerativeAI(API_KEY);
-            model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
-        } else {
-            console.error('Failed to fetch API key:', data.error);
-        }
-    } catch (error) {
-        console.error('Error fetching API key:', error);
-    }
-}
-
-async function getGeminiResponse(prompt) {
-    await setApiKey(); 
-    try {
-        const result = await model.generateContent(prompt);  // Use generateContent here
-        const geminiText = result.response.text() || "No response from Gemini.";
-        console.log("Google Gemini response:", geminiText);
-        return geminiText;
-    } catch (error) {
-        console.error("Error calling Gemini API:", error);
-        return "Unable to fetch Gemini response.";
-    }
-}
 
 async function createWrapElement(wrapData) {
     const tracks = wrapData.top_tracks.items;
@@ -56,10 +18,10 @@ async function createWrapElement(wrapData) {
                     Output only plain text with no formatting, markdown, or HTML tags. 
                     Keep the response under 1000 characters, but over 600.
                     `;
+    
 
-    // Wait for the response from Gemini API
-    const geminiText = await getGeminiResponse(prompt);
-
+    console.log("creating slides");
+    console.log(wrapData);
     let slide1 = `<div class="slide" id="0"><h2>Hello ${userName}, welcome to your wrapped</h2></div>`;
     let slide2 = `<div class="slide" id="1"><h2>Your Top Listened to Genre is ${artists[0].genres[0]}</h2></div>`;
     let slide3 = `<div class="slide" id="2"><h2>Your Top 5 Listened to Genres are</h2><p>${artists[0].genres[0]}<br>${artists[1].genres[0]}<br>${artists[2].genres[0]}</p></div>`;
@@ -69,7 +31,7 @@ async function createWrapElement(wrapData) {
     let slide7 = `<div class="slide" id="6"><h2>Your Top Listened to songs are</h2><p>${tracks[0].name}<br><iframe src="https://open.spotify.com/embed/track/${tracks[0].id}" width="300" height="80" frameborder="0" allowtransparency="true" allow="encrypted-media"></iframe><br>${tracks[1].name}<br><iframe src="https://open.spotify.com/embed/track/${tracks[1].id}" width="300" height="80" frameborder="0" allowtransparency="true" allow="encrypted-media"></iframe><br>${tracks[2].name}<iframe src="https://open.spotify.com/embed/track/${tracks[2].id}" width="300" height="80" frameborder="0" allowtransparency="true" allow="encrypted-media"></iframe></p></div>`;
     let slide8 = `<div class="slide" id="7"><h2>You Listened to ${artists.length} Unique Artists This Year!</h2></div>`;
     let slide9 = `<div class="slide" id="8"><h2>The Total Length of your top tracks is ${totalMinutes} Minutes!</h2></div>`;
-    let slide10 = `<div class="slide" id="9"><h2>Gemini Insights:</h2><p>${geminiText}</p></div>`;
+    let slide10 = `<div class="slide" id="9"><h2>Gemini Insights:</h2><p>${wrapData.generatedText}</p></div>`;
 
     // Return the entire string of slides
     let element = slide1 + slide2 + slide3 + slide4 + slide5 + slide6 + slide7 + slide8 + slide9 + slide10;
@@ -113,4 +75,5 @@ document.addEventListener('DOMContentLoaded', function ()  {
     }
 });
 
-export { createWrapElement, getGeminiResponse};
+export { createWrapElement};
+//export {getGeminiResponse};

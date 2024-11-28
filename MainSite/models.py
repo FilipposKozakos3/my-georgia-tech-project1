@@ -24,6 +24,7 @@ def create_user_profile(sender, instance, created, **kwargs):
 
 ## Define Wrap model
 class Wrap(models.Model):
+    generatedText = models.TextField()
     user_profile = models.TextField()
     top_artists = models.TextField()
     top_tracks = models.TextField()
@@ -33,7 +34,8 @@ class Wrap(models.Model):
         return {
             'user_profile': json.loads(self.user_profile),
             'top_artists': json.loads(self.top_artists),
-            'top_tracks': json.loads(self.top_tracks)
+            'top_tracks': json.loads(self.top_tracks),
+            'generatedText': self.generatedText, 
         }
 
     @classmethod
@@ -41,7 +43,8 @@ class Wrap(models.Model):
         return cls(
             user_profile=json.dumps(data['user_profile']),
             top_artists=json.dumps(data['top_artists']),
-            top_tracks=json.dumps(data['top_tracks'])
+            top_tracks=json.dumps(data['top_tracks']),
+            generatedText= data.generatedText
         )
 
     def __str__(self):

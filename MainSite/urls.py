@@ -1,6 +1,6 @@
 from django.urls import path
 from . import views
-from .views import DeleteUserView
+from .views import DeleteUserView, DirectPasswordResetView
 from .views import get_api_key
 
 urlpatterns = [
@@ -16,4 +16,5 @@ urlpatterns = [
     path('get_wrap/', views.get_user_wraps, name='get_wrap'),
     path('get_accessToken/', views.get_user_accessToken, name='get_accessToken'),
     path('api/get-api-key/', get_api_key, name='get-api-key'),
+    path("accounts/password/reset/", DirectPasswordResetView.as_view(), name="account_reset_password"),
 ]

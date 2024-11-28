@@ -22,6 +22,22 @@
             href="{% static '/favicon.ico' %}"
         />
 
+    
+
+    <!-- Gemini required javascript -->
+    <script type="importmap">
+        {
+            "imports": {
+            "@google/generative-ai": "https://esm.run/@google/generative-ai"
+            }
+        }
+    </script>
+
+    <script src="{% static 'MainSite/createWrapElement.js' %}" type="module"></script>
+
+
+   <!--<script src="{% static 'MainSite/createWrapElementDebug.js' %}"></script> -->
+
     <!-- defer: execute the code after the html code has finished loading -->
     <script src="{% static 'MainSite/darkmode.js' %}" defer></script>
 
@@ -46,7 +62,6 @@
             <button id="prevSlide"  onclick="prevSlide()" class="btn btn-secondary">Previous</button>
             <button id="nextSlide" onclick="nextSlide()" class="btn btn-primary">Next</button>
         </div>
-
     </div>
 
 
@@ -54,7 +69,8 @@
 
     </div>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/spotify-web-api-js/1.5.2/spotify-web-api.min.js"></script>
-    <script src="{% static 'MainSite/createWrapElement.js' %}"></script>
+
+
 
 
     <!--creating a button to toggle the dark mode-->
@@ -75,12 +91,19 @@
         integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy"
         crossorigin="anonymous"></script>
 
-<script>
+<script type="module">
+    // from createWrapElement.js we need to import createWrapElement since this is a module
+    import { createWrapElement } from '/static/MainSite/createWrapElement.js';
+
     document.getElementById("nextSlide").style.display= "none";
     document.getElementById("prevSlide").style.display= "none";
     function updateCurrWrap(wrapData) {
         console.log(wrapData);
-        document.getElementById('currWrap').innerHTML = createWrapElement(wrapData);
+        /* populate wrap */
+        createWrapElement(wrapData).then(wrapHTML => {
+            document.getElementById('currWrap').innerHTML = wrapHTML;
+            initializeSlides();
+        });
     }
     var wraps;
     fetch('/get_wrap/')  // Make sure the URL matches the one in your urls.py

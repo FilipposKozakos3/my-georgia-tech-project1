@@ -142,7 +142,7 @@ ACCOUNT_AUTHENTICATED_REDIRECT_URL = '/'  # Redirect after login
 LOGIN_REDIRECT_URL = '/'
 
 #Sending Email for SignUp
-EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'  # Using SMTP backend
+EMAIL_BACKEND = "django.core.mail.backends.dummy.EmailBackend"
 EMAIL_HOST = 'smtp.gmail.com'  # Gmail SMTP server
 EMAIL_PORT = 587  # Use 587 for TLS (Transport Layer Security)
 EMAIL_USE_TLS = True  # TLS encryption
