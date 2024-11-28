@@ -44,7 +44,7 @@ class Wrap(models.Model):
             user_profile=json.dumps(data['user_profile']),
             top_artists=json.dumps(data['top_artists']),
             top_tracks=json.dumps(data['top_tracks']),
-            generatedText= data.generatedText
+            generatedText= data['generatedText']
         )
 
     def __str__(self):

@@ -23,6 +23,9 @@ import http.client
 import urllib.parse
 import ssl
 
+CLIENT_ID = 'cb674e12b17446e48403ead881e48763'
+CLIENT_SECRET = '97f73be3ce154662a9080f8c4f3520de'
+REDIRECT_URI = 'http://localhost:8000/link'
 
 def index(request):
     return render(request, 'index.html')
@@ -147,8 +150,48 @@ def get_user_wraps(request):
 def get_user_accessToken(request):
     user_profile = request.user.profile
     accessToken = user_profile.accessToken
-    print(request.user.profile.accessToken)
-    return JsonResponse({'accessToken': accessToken})
+    refresh_token = user_profile.refreshToken
+    # If no access token, refresh using the refresh token
+    if refresh_token:
+        try:
+            # Set up the connection to Spotify
+            context = ssl._create_unverified_context()
+            conn = http.client.HTTPSConnection("accounts.spotify.com", context=context)
+
+            # Prepare the body for the request
+            body = urllib.parse.urlencode({
+                'grant_type': 'refresh_token',
+                'refresh_token': refresh_token,
+                'client_id': CLIENT_ID,
+                'client_secret': CLIENT_SECRET,
+            })
+
+            # Send the request to exchange the refresh token for a new access token
+            headers = {'Content-Type': 'application/x-www-form-urlencoded'}
+            conn.request("POST", "/api/token", body, headers)
+            response = conn.getresponse()
+            data = response.read()
+            conn.close()
+
+            if response.status == 200:
+                # If the response is successful, parse the data to get the new access token
+                token_data = json.loads(data)
+                new_access_token = token_data.get('access_token')
+                # If the new access token is returned, save it to the user's profile
+                if new_access_token:
+                    user_profile.accessToken = new_access_token
+                    user_profile.save()
+
+                    return JsonResponse({'accessToken': new_access_token})
+                else:
+                    return JsonResponse({'error': 'Failed to get new access token'}, status=400)
+            else:
+                return JsonResponse({'error': 'Failed to refresh access token'}, status=400)
+        except Exception as e:
+            return JsonResponse({'error': str(e)}, status=500)
+        
+    #print(request.user.profile.accessToken)
+    #return JsonResponse({'accessToken': accessToken})
 
 @ensure_csrf_cookie
 def get_api_key(request):
@@ -156,9 +199,6 @@ def get_api_key(request):
         return JsonResponse({'apiKey': settings.API_KEY})
     return JsonResponse({'error': 'Unauthorized'}, status=401)
 
-CLIENT_ID = 'cb674e12b17446e48403ead881e48763'
-CLIENT_SECRET = '97f73be3ce154662a9080f8c4f3520de'
-REDIRECT_URI = 'http://localhost:8000/link'
 
 def refresh_access_token(refresh_token):
     conn = http.client.HTTPSConnection("accounts.spotify.com")

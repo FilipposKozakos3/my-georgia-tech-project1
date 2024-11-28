@@ -41,7 +41,7 @@ console.log("Reached createWrapElement() function and it is loaded.")
 
 
 // Number of top tracks to fetch
-const trackLimit = 3;
+const trackLimit = 5;
 
 // from createWrapElement.js we need to import createWrapElement since this is a module
 import { createWrapElement } from './createWrapElement.js';
