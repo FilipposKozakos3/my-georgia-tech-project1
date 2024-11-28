@@ -10,7 +10,7 @@ from django.db.models.signals import post_save
 class UserProfile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='profile', unique= True)
     accessToken = models.TextField(blank=True, null=True)
-    refreshToken = models.TextField(blank=True, null=True)  # Changed to TextField
+    refreshToken = models.TextField(blank=True, null=True)
 
     
     def __str__(self):
@@ -44,7 +44,7 @@ class Wrap(models.Model):
             user_profile=json.dumps(data['user_profile']),
             top_artists=json.dumps(data['top_artists']),
             top_tracks=json.dumps(data['top_tracks']),
-            generatedText= data.generatedText
+            generatedText= data['generatedText']
         )
 
     def __str__(self):

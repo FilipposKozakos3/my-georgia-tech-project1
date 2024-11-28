@@ -41,96 +41,11 @@ console.log("Reached createWrapElement() function and it is loaded.")
 
 
 // Number of top tracks to fetch
-const trackLimit = 3;
+const trackLimit = 5;
 
 // from createWrapElement.js we need to import createWrapElement since this is a module
 import { createWrapElement } from './createWrapElement.js';
 
-
-/*
-document.getElementById('GenerateBtn').addEventListener('click', function () {
-    
-    if (accessToken) {
-        // Fetch user's top tracks
-        fetch('https://api.spotify.com/v1/me/top/tracks?limit=' + trackLimit, {
-            headers: {
-                'Authorization': 'Bearer ' + accessToken
-            }
-        })
-        .then(response => response.json())
-        .then(data => {
-            console.log(data);
-
-            // Create new Wrap object
-            const wrapData = {
-                user_profile: null,
-                top_artists: null,
-                top_tracks: data,
-                generatedText: "",
-            };
-
-            // Fetch user's profile
-            fetch('https://api.spotify.com/v1/me', {
-                headers: {
-                    'Authorization': 'Bearer ' + accessToken
-                }
-            })
-            .then(response => response.json())
-            .then(data => {
-                console.log(data);
-                wrapData.user_profile = data;
-
-                // Fetch user's top artists
-                fetch('https://api.spotify.com/v1/me/top/artists?limit=' + trackLimit, {
-                    headers: {
-                        'Authorization': 'Bearer ' + accessToken
-                    }
-                })
-                .then(response => response.json())
-                .then(data => {
-                    wrapData.top_artists = data;
-                    
-                    const prompt = `Summarize this Spotify wrap data for user ${userName}: top genres are ${artists[0].genres[0]}, ${artists[1].genres[0]}, and ${artists[2].genres[0]}. 
-                    Top artist is ${artists[0].name}, top track is ${tracks[0].name}, total listening time is ${totalMinutes} minutes.
-                    Additionally, provide a Gemini insight based on this data - what can you infer about this user?
-                    What are some interesting facts or trends you can identify?
-                    Is the user likely to enjoy a specific genre or artist? Why or why not?
-                    What are some recommendations you can provide based on this data?
-                    Output only plain text with no formatting, markdown, or HTML tags. 
-                    Keep the response under 1000 characters, but over 600.
-                    `;
-
-                    // Wait for the response from Gemini API
-                    const geminiText = getGeminiResponse(prompt);
-                    wrapData.generatedText = geminiText;
-
-                    /* populate wrap */ /*
-                    createWrapElement(wrapData).then(wrapHTML => {
-                        document.getElementById('trackInfo').innerHTML = wrapHTML;
-                        initializeSlides();
-                    });
-
-                    // Save Wrap object to Django backend
-                    fetch('/save_wrap/', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'X-CSRFToken': '{{ csrf_token|safe }}'
-                        },
-                        body: JSON.stringify(wrapData)
-                    })
-                    .then(response => response.json())
-                    .then(data => console.log(data))
-                    .catch(err => console.error(err));
-                })
-                .catch(err => console.error(err));
-            })
-            .catch(err => console.error(err));
-        })
-        .catch(err => console.error(err));
-    }
-});
-*/
 
 
 document.getElementById('GenerateBtn').addEventListener('click', async function () {  
