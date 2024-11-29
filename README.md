@@ -2,9 +2,9 @@
 Fall 2024: Georgia Tech CS-2340, Project 2 - Team #34
 
 ## AI INTRODUCTION UPDATE NOTICE:
-Due to the project's introduction of Google Gemini for AI insights, you now need to set an API_KEY enviornment variable.
+Due to the project's introduction of Google Gemini for AI insights, you now need to set an API_KEY environment variable.
 
-To set an enviornment variable, from the terminal - run the following command:
+To set an environment variable, from the terminal - run the following command:
 <!-- DELETE FROM HERE -->
 TEAM #34 - DELETE THESE LINE BEFORE MAKING REPO PUBLIC! (Check readme.md code too)
 
@@ -23,6 +23,6 @@ Vist [Google's AI Studio](https://aistudio.google.com/app/apikey) to get your ow
 python3 -m pip install -r requirements.txt
 ```
 `
-export API_KEY="YourGeminiAPIkey"
+export API_KEY="Your_Gemini_API_key"
 `
 -->
