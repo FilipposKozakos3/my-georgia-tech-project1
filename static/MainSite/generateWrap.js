@@ -49,10 +49,11 @@ import { createWrapElement } from './createWrapElement.js';
 
 
 document.getElementById('GenerateBtn').addEventListener('click', async function () {  
+    const selectedTimeRange = document.getElementById('timeRangeSelect').value;
     if (accessToken) {
         try {
             // Fetch user's top tracks
-            const tracksResponse = await fetch(`https://api.spotify.com/v1/me/top/tracks?limit=${trackLimit}`, {
+            const tracksResponse = await fetch(`https://api.spotify.com/v1/me/top/tracks?limit=${trackLimit}&time_range=${selectedTimeRange}`, {
                 headers: {
                     'Authorization': `Bearer ${accessToken}`
                 }
@@ -78,7 +79,7 @@ document.getElementById('GenerateBtn').addEventListener('click', async function 
             wrapData.user_profile = userProfile;
 
             // Fetch user's top artists
-            const artistsResponse = await fetch(`https://api.spotify.com/v1/me/top/artists?limit=${trackLimit}`, {
+            const artistsResponse = await fetch(`https://api.spotify.com/v1/me/top/artists?limit=${trackLimit}&time_range=${selectedTimeRange}`, {
                 headers: {
                     'Authorization': `Bearer ${accessToken}`
                 }
