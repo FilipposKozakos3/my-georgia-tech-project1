@@ -42,6 +42,12 @@
         <a href="/profile">account</a>
     </div>
     <h1>Generate a new Wrap!</h1>
+        <!-- Dropdown for Time Range -->
+        <select id="timeRangeSelect" class="form-select" style="width: auto; display: inline-block; margin-right: 10px;">
+            <option value="short_term">Short Range (Last 4 weeks)</option>
+            <option value="medium_term" selected>Medium Range (Last 6 months)</option>
+            <option value="long_term">Long Range (Last 1 Year)</option>
+        </select>
     <button id="GenerateBtn">Generate</button>
 
     <!-- generating and placing html content into the div-->
