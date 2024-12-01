@@ -43,75 +43,75 @@
                     </ul>
                 </div>
             {% endif %}
-            <div>
-                <strong>{% trans "Menu:" %}</strong>
-                <ul>
+            <div class="bg-gray-900 bg-opacity-80 shadow-md rounded-lg border border-green-400 p-6 max-w-lg mx-auto">
+                <strong class="block text-lg font-semibold text-white-800 mb-4">{% trans "Menu:" %}</strong>
+                <ul class="space-y-2">
                     {% if user.is_authenticated %}
                         {% url 'user_wraps' as wraps_url_ %}
                         {% if wraps_url_ %}
                             <li>
-                                <a href="{{ wraps_url_ }}">{% trans "Show all past Wraps" %}</a>
+                                <a href="{{ wraps_url_ }}" class="block px-4 py-2 text-green-400 hover:bg-gray-700 rounded-md">{% trans "Show all past Wraps" %}</a>
                             </li>
                         {% endif %}
                         {% url 'link' as link_url_ %}
                         {% if link_url_ %}
                             <li>
-                                <a href="{{ link_url_ }}">{% trans "Manage Link With Spotify Account" %}</a>
+                                <a href="{{ link_url_ }}" class="block px-4 py-2 text-green-400 hover:bg-gray-700 rounded-md">{% trans "Manage Link With Spotify Account" %}</a>
                             </li>
                         {% endif %}
                         {% url 'account_email' as email_url_ %}
                         {% if email_url_ %}
                             <li>
-                                <a href="{{ email_url_ }}">{% trans "Change Email" %}</a>
+                                <a href="{{ email_url_ }}" class="block px-4 py-2 text-green-400 hover:bg-gray-700 rounded-md">{% trans "Change Email" %}</a>
                             </li>
                         {% endif %}
                         {% url 'account_change_password' as change_password_url_ %}
                         {% if change_password_url_ %}
                             <li>
-                                <a href="{{ change_password_url_ }}">{% trans "Change Password" %}</a>
+                                <a href="{{ change_password_url_ }}" class="block px-4 py-2 text-green-400 hover:bg-gray-700 rounded-md">{% trans "Change Password" %}</a>
                             </li>
                         {% endif %}
                         {% url 'socialaccount_connections' as connections_url_ %}
                         {% if connections_url_ %}
                             <li>
-                                <a href="{{ connections_url_ }}">{% trans "Account Connections" %}</a>
+                                <a href="{{ connections_url_ }}" class="block px-4 py-2 text-green-400 hover:bg-gray-700 rounded-md">{% trans "Account Connections" %}</a>
                             </li>
                         {% endif %}
                         {% url 'mfa_index' as mfa_url_ %}
                         {% if mfa_url_ %}
                             <li>
-                                <a href="{{ mfa_url_ }}">{% trans "Two-Factor Authentication" %}</a>
+                                <a href="{{ mfa_url_ }}" class="block px-4 py-2 text-green-400 hover:bg-gray-700 rounded-md">{% trans "Two-Factor Authentication" %}</a>
                             </li>
                         {% endif %}
                         {% url 'usersessions_list' as usersessions_list_url_ %}
                         {% if usersessions_list_url_ %}
                             <li>
-                                <a href="{{ usersessions_list_url_ }}">{% trans "Sessions" %}</a>
+                                <a href="{{ usersessions_list_url_ }}" class="block px-4 py-2 text-green-400 hover:bg-gray-700 rounded-md">{% trans "Sessions" %}</a>
                             </li>
                         {% endif %}
                         {% url 'account_logout' as logout_url_ %}
                         {% if logout_url_ %}
                             <li>
-                                <a href="{{ logout_url_ }}">{% trans "Sign Out" %}</a>
+                                <a href="{{ logout_url_ }}" class="block px-4 py-2 text-green-400 hover:bg-gray-700 rounded-md">{% trans "Sign Out" %}</a>
                             </li>
                         {% endif %}
                         {% url 'delete_user' as delete_url_ %}
                         {% if delete_url_ %}
                             <li>
-                                <a href="{{ delete_url_ }}">{% trans "Delete User" %}</a>
+                                <a href="{{ delete_url_ }}" class="block px-4 py-2 text-green-400 hover:bg-gray-700 rounded-md">{% trans "Delete User" %}</a>
                             </li>
                         {% endif %}
                     {% else %}
                         {% url 'account_login' as login_url_ %}
                         {% if login_url_ %}
                             <li>
-                                <a href="{{ login_url_ }}">{% trans "Sign In" %}</a>
+                                <a href="{{ login_url_ }}" class="block px-4 py-2 text-green-400 hover:bg-gray-700 rounded-md">{% trans "Sign In" %}</a>
                             </li>
                         {% endif %}
                         {% url 'account_signup' as signup_url_ %}
                         {% if signup_url_ %}
                             <li>
-                                <a href="{{ signup_url_ }}">{% trans "Sign Up" %}</a>
+                                <a href="{{ signup_url_ }}" class="block px-4 py-2 text-green-400 hover:bg-gray-700 rounded-md">{% trans "Sign Up" %}</a>
                             </li>
                         {% endif %}
                     {% endif %}

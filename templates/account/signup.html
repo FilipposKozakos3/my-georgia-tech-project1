@@ -13,7 +13,35 @@
         {% setvar end_link %}
         </a>
     {% endsetvar %}
-    {% element p %}
+
+    <div class="space-y-6 p-6 bg-gray-900 dark:bg-gray-800 rounded-lg shadow-md max-w-lg mx-auto">
+
+        {% element p %}
+            {% blocktranslate %}Already have an account? Then please {{ link }}sign in{{ end_link }}.{% endblocktranslate %}
+        {% endelement %}
+    
+        {% if not SOCIALACCOUNT_ONLY %}
+            {% url 'account_signup' as action_url %}
+            <form method="post" action="{{ action_url }}" class="space-y-4">
+                {% csrf_token %}
+                <div>
+                    {% element fields form=form unlabeled=True %}
+                    {% endelement %}
+                </div>
+                <div>
+                    {{ redirect_field }}
+                </div>
+                <div class="flex justify-end">
+                    <button type="submit"
+                        class="px-6 py-2 bg-blue-500 text-green-400 font-semibold rounded-md shadow hover:bg-blue-600 focus:outline-none focus:ring focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-500">
+                        {% trans "Sign Up" %}
+                    </button>
+                </div>
+            </form>
+        {% endif %}
+    </div>
+    
+    <!--{% element p %}
         {% blocktranslate %}Already have an account? Then please {{ link }}sign in{{ end_link }}.{% endblocktranslate %}
     {% endelement %}
     {% if not SOCIALACCOUNT_ONLY %}
@@ -31,7 +59,7 @@
                 {% endelement %}
             {% endslot %}
         {% endelement %}
-    {% endif %}
+    {% endif %} -->
     {% if PASSKEY_SIGNUP_ENABLED %}
         {% element hr %}
         {% endelement %}
