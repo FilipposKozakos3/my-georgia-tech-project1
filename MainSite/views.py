@@ -151,6 +151,58 @@ def get_user_wraps(request):
     return JsonResponse({'wraps': serialized_wraps})
 
 @login_required
+def get_user_wrapsId(request):
+    user_profile = request.user.profile
+    wraps = user_profile.wraps.all()
+    id_wraps = [wrap.id for wrap in wraps]
+    return JsonResponse({'wraps': id_wraps})
+
+@login_required
+def get_user_invites(request):
+    user_profile = request.user.profile
+    DuoWraps = user_profile.duo_wraps_profile2.all()
+    invites = [
+        {'id': wrap.id, 'username': wrap.user_profile1.user.username}
+        for wrap in DuoWraps if not wrap.to_display
+    ]
+    print(invites)
+    return JsonResponse({'invites': invites})
+
+@login_required
+def decline_invite(request):
+    if request.method == 'POST':
+        data = json.loads(request.body)
+        wrapId = int(data.get('id'))
+        wrap = DuoWrap.objects.get(id=wrapId)
+        if wrap.user_profile2 != request.user.profile:
+                return JsonResponse({'success': False, 'message': 'Unauthorized action'}, status=403)
+        
+        wrap.delete()  # Delete the invite
+
+        return JsonResponse({'success': True, 'message': 'Invite declined successfully'})
+    return JsonResponse({'success': False, 'message': 'Invalid request method'}, status=405)
+
+@login_required
+def accept_invite(request):
+    if request.method == 'POST':
+        data = json.loads(request.body)
+        duoWrapId = int(data.get('inviteId'))
+        wrapId = int(data.get('wrapId'))
+        wrap = Wrap.objects.get(id=wrapId)
+        duoWrap = DuoWrap.objects.get(id=duoWrapId)
+        if duoWrap.user_profile2 != request.user.profile:
+                return JsonResponse({'success': False, 'message': 'Unauthorized action'}, status=403)
+        
+        duoWrap.to_display = True
+        duoWrap.wrap2 = wrap
+        duoWrap.save()
+        print(duoWrap)
+        return JsonResponse({'success': True, 'message': 'Invite accepted successfully'})
+    return JsonResponse({'success': False, 'message': 'Invalid request method'}, status=405)
+
+
+
+@login_required
 def get_user_accessToken(request):
     user_profile = request.user.profile
     accessToken = user_profile.accessToken
@@ -307,28 +359,35 @@ def save_tokens(request):
 
     return JsonResponse({'error': 'Invalid request method'}, status=405)
 
+@login_required
+@csrf_exempt
 def create_duowrap(request):
     if request.method == 'POST':
         data = json.loads(request.body)
 
-        userProfile1 = request.user.profile
-        userProfile2Id = data.get('userProfile2Id')
-
+        user_profile1 = request.user.profile
+        user_profile2Id = int(data.get('userProfile2Id'))
+        if user_profile1.id == user_profile2Id:
+            return JsonResponse({'success': False, 'message': 'Cannot invite yourself to a Duo Wrap'}, status=400)
         # Validate UserProfiles
         try:
-            userProfile2 = UserProfile.objects.get(id=userProfile2Id)
+            user_profile2 = UserProfile.objects.get(id=user_profile2Id)
         except UserProfile.DoesNotExist:
-            return JsonResponse({'success': False, 'message': 'Invalid user profile(s)'})
+            return JsonResponse({'success': False, 'message': 'Invalid user profile'})
 
         # Retrieve or create Wrap objects for each user
-        wrap1 = data.get('wrap1')
-
+        wrap1ID = data.get('wrap1')
+        try:
+              wrap1 = Wrap.objects.get(id = wrap1ID)
+        except UserProfile.DoesNotExist:
+            return JsonResponse({'success': False, 'message': 'Invalid wrap'})
+        
         # Create the DuoWrap object
         duo_wrap = DuoWrap.objects.create(
             wrap1=wrap1,
             wrap2= None,
-            userProfile1=userProfile1,
-            userProfile2=userProfile2,
+            user_profile1=user_profile1,
+            user_profile2=user_profile2,
             to_display=False
         )
 

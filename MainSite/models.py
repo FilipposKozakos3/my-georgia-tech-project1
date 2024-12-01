@@ -50,7 +50,7 @@ class Wrap(models.Model):
     def __str__(self):
         return f"wrap of id {self.id}"
     
-## Define Wrap model
+
 class DuoWrap(models.Model):
     wrap1 = models.ForeignKey(
         'Wrap', on_delete=models.CASCADE, related_name='duo_wraps1', null=True, blank=True

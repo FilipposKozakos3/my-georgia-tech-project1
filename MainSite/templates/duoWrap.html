@@ -73,13 +73,28 @@
    
     <main class="container mx-auto pt-16 pb-16 flex-grow overflow-y-auto">
         <h1 class="text-center text-4xl font-bold text-green-500 mt-16 mb-8">Welcome to Duo Wraps</h1>
-         <select id="userSelect">
-            <option value="">Select a user</option>
-        </select>
-        <select id="wrapSelect">
-            <option value="">Select a wrap to merge</option>
-        </select>
+        <div id="sendInvite">
+            <h1 class="text-center text-4xl font-bold text-green-500 mt-16 mb-8">Invite a friend to generate a new Duo Wrap</h1>
+            <select id="userSelect">
+                <option value="">Select a user</option>
+            </select>
+            <select id="wrapSelect">
+                <option value="">Select a wrap to merge</option>
+            </select>
+            <button id="inviteBtn" class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600"> Invite </button>
+        </div>
+        <div id="viewInvites">
+            <h1 class="text-center text-4xl font-bold text-green-500 mt-16 mb-8">Your invites</h1>
+            <select id="wrapSelect2">
+                <option value="">Select a wrap to merge</option>
+            </select>
+            <div id="inviteGrid">
+                
+            </div>
+        </div>
     </main>
+
+    
 
     <!--creating a button to toggle the dark mode-->
     <button id="theme-switch">
@@ -89,12 +104,12 @@
     </button>
     <!-- Footer -->
     <footer
-    class="bg-gray-900 bg-opacity-80 p-4 fixed bottom-0 left-0 w-full z-50"
->
-    <div class="container mx-auto text-center text-green-400">
-        Made with ❤️ by Team #34 in Atlanta
-    </div>
-</footer>
+        class="bg-gray-900 bg-opacity-80 p-4 fixed bottom-0 left-0 w-full z-50"
+    >
+        <div class="container mx-auto text-center text-green-400">
+            Made with ❤️ by Team #34 in Atlanta
+        </div>
+    </footer>
 
 
 
@@ -113,7 +128,7 @@
             })
             .catch(error => console.error('Error fetching users:', error));
 
-        fetch('/get_wrap/')  
+        fetch('/get_wrapsId/')  
             .then(response => response.json())
             .then(object => {
                 const select = document.getElementById('wrapSelect');
@@ -122,13 +137,180 @@
                 wraps = object.wraps;
                 wraps.forEach(wrap => {
                     const option = document.createElement('option');
-                    option.value = wrap.id;
+                    console.log(wrap);
+                    option.value = wrap;
                     option.textContent = i;
                     select.appendChild(option);
                     i++;
                 });
+                const select2 = document.getElementById('wrapSelect2');
+                var i = 1;
+                console.log(object.wraps);
+                wraps.forEach(wrap => {
+                    const option = document.createElement('option');
+                    console.log(wrap);
+                    option.value = wrap;
+                    option.textContent = i;
+                    select2.appendChild(option);
+                    i++;
+                });
             })
             .catch(error => console.error('Error fetching users:', error));
+        
+        document.getElementById('inviteBtn').addEventListener('click', function () {
+            const userSelect = document.getElementById('userSelect');
+            const wrapSelect = document.getElementById('wrapSelect');
+        
+            const userProfile2Id = userSelect.value;
+            const wrap1Id = wrapSelect.value;
+        
+            if (!userProfile2Id || !wrap1Id) {
+                alert('Please select a user and a wrap before inviting.');
+                return;
+            }
+        
+            // Prepare data to send in the POST request
+            const data = {
+                userProfile2Id: userProfile2Id,
+                wrap1: wrap1Id,
+            };
+        
+            // Send a POST request to the create_duowrap view
+            fetch('/create_duowrap/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': '{{ csrf_token|safe }}', 
+                },
+                body: JSON.stringify(data),
+            })
+                .then((response) => response.json())
+                .then((result) => {
+                    if (result.success) {
+                        alert(`DuoWrap created successfully with ID: ${result.duowrap_id}`);
+                    } else {
+                        alert(`Failed to create DuoWrap: ${result.message}`);
+                    }
+                })
+                .catch((error) => {
+                    console.error('Error:', error);
+                    alert('An error occurred while creating the DuoWrap.');
+                });
+        });
+    </script>
+    
+    <script>
+       
+        function decline(invite) {
+            // Prepare data to send in the POST request
+            const data = {
+                id: invite.id,
+            };
+        
+            // Send a POST request to the create_duowrap view
+            fetch('/decline_invite/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': '{{ csrf_token|safe }}', 
+                },
+                body: JSON.stringify(data),
+            })
+            .then((response) => response.json())
+                .then((result) => {
+                    if (result.success) {
+                        alert(`${result.message}`);
+                        location.reload();  // Refresh the page
+                    } else {
+                        alert(`Failed to decline invite: ${result.message}`);
+                    }
+                })
+                .catch((error) => {
+                    console.error('Error:', error);
+                    alert('An error occurred while declining the invite.');
+                });
+        }
+        function accept(invite) {
+            const wrapSelect = document.getElementById('wrapSelect2');
+            const wrapId = wrapSelect.value;
+
+            const data = {
+                wrapId: wrapId,
+                inviteId: invite.id,
+            };
+        
+            // Send a POST request to the create_duowrap view
+            fetch('/accept_invite/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': '{{ csrf_token|safe }}', 
+                },
+                body: JSON.stringify(data),
+            })
+            .then((response) => response.json())
+                .then((result) => {
+                    if (result.success) {
+                        alert(`${result.message}`);
+                        location.reload();  // Refresh the page
+                    } else {
+                        alert(`Failed to accept invite: ${result.message}`);
+                    }
+                })
+                .catch((error) => {
+                    console.error('Error:', error);
+                    alert('An error occurred while accepting the invite.');
+                });
+        }
+        
+        
+
+        
+        var invites;
+        fetch('/get_user_invites/') 
+        .then(response => response.json())  // Parse the JSON response
+        .then(data => {
+            invites = data.invites;
+            console.log(invites);
+            let element = ``;
+            for(var i = 0; i < invites.length; i++) {
+                element += `
+                <div>
+                    <span>Invite from: ${invites[i].username} (ID: ${invites[i].id})</span>
+                    <button id="declineBtn${i}">Decline</button>
+                    <button id="acceptBtn${i}">Accept</button>
+                </div>
+            `;
+            }
+            if(invites.length == 0) {
+                element += `<p> You have no invites </p>`
+                document.getElementById("wrapSelect2").style.display = "none";
+            }
+            document.getElementById('inviteGrid').innerHTML = element;
+            for(var i = 0; i < invites.length; i++) {
+                let name = 'declineBtn' + i;
+                console.log(name);
+    
+                document.getElementById(name).addEventListener('click', (function(invite) {
+                    return function() {
+                        decline(invite);  
+                    };
+                })(invites[i])); 
+                let name2 = 'acceptBtn' + i;
+                console.log(name2);
+    
+                document.getElementById(name2).addEventListener('click', (function(invite) {
+                    return function() {
+                        accept(invite);  
+                    };
+                })(invites[i]));  // Immediately invoke the function and pass wraps[i]
+            }
+    
+        })
+        .catch(error => {
+            console.error('Error :', error);
+        });
+        
     </script>
 </body>
 </html>
