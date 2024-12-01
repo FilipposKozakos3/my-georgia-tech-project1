@@ -151,6 +151,18 @@ def get_user_wraps(request):
     return JsonResponse({'wraps': serialized_wraps})
 
 @login_required
+def get_wrapsFromDuoWrap(request):
+    if request.method == 'POST':
+        data = json.loads(request.body)
+        wrapId = int(data.get('id'))
+        wrap = DuoWrap.objects.get(id=wrapId)
+        wrap1 = wrap.wrap1.serialize()
+        wrap2 = wrap.wrap1.serialize()
+        return JsonResponse({'success': True, 'wrap1': wrap1, 'wrap2': wrap2})
+    return JsonResponse({'success': False, 'message': 'Invalid request method'}, status=405)
+
+
+@login_required
 def get_user_duoWraps(request):
     user_profile = request.user.profile
     wraps1 = user_profile.duo_wraps_profile1.all()

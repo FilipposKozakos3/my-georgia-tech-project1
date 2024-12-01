@@ -44,7 +44,7 @@
                 let slide4 = `<div class="slide" id="3"><h2>Your Top Listened to Artist is ${artists1[0].name}</h2><img src="${artists1[0].images[2].url}" alt="Image description" width="160" height="160" /></div>`;
                 let slide5 = `<div class="slide" id="4"><h2>Your Top Listened to Artists are</h2><p>${artists1[0].name}<br><img src="${artists1[0].images[2].url}" alt="Image description" width="160" height="160" /><br>${artists1[1].name}<br><img src="${artists1[1].images[2].url}" alt="Image description" width="160" height="160" /><br>${artists1[2].name}<br><img src="${artists1[2].images[2].url}" alt="Image description" width="160" height="160" /></p></div>`;
                 let slide6 = `<div class="slide" id="5"><h2>Your Top Listened to song is ${tracks1[0].name}</h2><iframe src="https://open.spotify.com/embed/track/${tracks1[0].id}" width="300" height="80" frameborder="0" allowtransparency="true" allow="encrypted-media"></iframe></div>`;
-                let slide7 = `<div class="slide" id="6"><h2>Your Top Listened to songs are</h2><p>${tracks[0].name}<br><iframe src="https://open.spotify.com/embed/track/${tracks1[0].id}" width="300" height="80" frameborder="0" allowtransparency="true" allow="encrypted-media"></iframe><br>${tracks1[1].name}<br><iframe src="https://open.spotify.com/embed/track/${tracks1[1].id}" width="300" height="80" frameborder="0" allowtransparency="true" allow="encrypted-media"></iframe><br>${tracks1[2].name}<iframe src="https://open.spotify.com/embed/track/${tracks1[2].id}" width="300" height="80" frameborder="0" allowtransparency="true" allow="encrypted-media"></iframe><br>${tracks1[3].name}<iframe src="https://open.spotify.com/embed/track/${tracks1[3].id}" width="300" height="80" frameborder="0" allowtransparency="true" allow="encrypted-media"></iframe><br>${tracks1[4].name}<iframe src="https://open.spotify.com/embed/track/${tracks1[4].id}" width="300" height="80" frameborder="0" allowtransparency="true" allow="encrypted-media"></iframe></p></div>`;
+                let slide7 = `<div class="slide" id="6"><h2>Your Top Listened to songs are</h2><p>${tracks1[0].name}<br><iframe src="https://open.spotify.com/embed/track/${tracks1[0].id}" width="300" height="80" frameborder="0" allowtransparency="true" allow="encrypted-media"></iframe><br>${tracks1[1].name}<br><iframe src="https://open.spotify.com/embed/track/${tracks1[1].id}" width="300" height="80" frameborder="0" allowtransparency="true" allow="encrypted-media"></iframe><br>${tracks1[2].name}<iframe src="https://open.spotify.com/embed/track/${tracks1[2].id}" width="300" height="80" frameborder="0" allowtransparency="true" allow="encrypted-media"></iframe><br>${tracks1[3].name}<iframe src="https://open.spotify.com/embed/track/${tracks1[3].id}" width="300" height="80" frameborder="0" allowtransparency="true" allow="encrypted-media"></iframe><br>${tracks1[4].name}<iframe src="https://open.spotify.com/embed/track/${tracks1[4].id}" width="300" height="80" frameborder="0" allowtransparency="true" allow="encrypted-media"></iframe></p></div>`;
                 let slide8 = `<div class="slide" id="7"><h2>You Listened to ${artists1.length} Unique Artists This Year!</h2></div>`;
                 let slide9 = `<div class="slide" id="8"><h2>The Total Length of your top tracks is 0 Minutes!</h2></div>`;
                 let slide10 = `<div class="slide" id="9"><h2>Gemini Insights:</h2><p>Maybe to be added</p></div>`;
@@ -400,7 +400,7 @@
         
     </script>
 
-    <script type="module">
+    <script>
         // from createWrapElement.js we need to import createWrapElement since this is a module
         //import { createWrapElement } from '/static/MainSite/createWrapElement.js';
     
@@ -408,11 +408,33 @@
         document.getElementById("prevSlide").style.display= "none";
         function updateCurrWrap(wrapId) {
             console.log(wrapId);
-
-            /* populate wrap */
-            createDuoWrapElement(wrapData1, wrapData2).then(wrapHTML => {
-                document.getElementById('currWrap').innerHTML = wrapHTML;
+            const data = {
+                id: wrapId,
+            }
+            fetch('/get_wrapsFromDuoWrapId/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': '{{ csrf_token|safe }}', 
+                },
+                body: JSON.stringify(data),
+            })  // Make sure the URL matches the one in your urls.py
+            .then(response => response.json())  // Parse the JSON response
+            .then(data => {
+                wrapData1 = data.wrap1;
+                console.log(wrapData1);
+                wrapData2 = data.wrap2;
+                /* populate wrap 
+                createDuoWrapElement(wrapData1, wrapData2).then(wrapHTML => {
+                    document.getElementById('currWrap').innerHTML = wrapHTML;
+                    initializeSlides();
+                });
+                */
+                document.getElementById('currWrap').innerHTML = createDuoWrapElement(wrapData1, wrapData2);
                 initializeSlides();
+            })
+            .catch(error => {
+                console.error('Error fetching wraps:', error);
             });
         }
         var wraps;
@@ -426,6 +448,7 @@
                 element += `<button id="gridBtn${i}">Load Wrap number ${i}</button>`;
             }
             document.getElementById('duoGrid').innerHTML = element;
+            
             for(var i = 0; i < wraps.length; i++) {
                 let name = 'gridBtn' + i;
                 console.log(name);
@@ -437,7 +460,7 @@
                     };
                 })(wraps[i]));  // Immediately invoke the function and pass wraps[i]
             }
-    
+            
         })
         .catch(error => {
             console.error('Error fetching wraps:', error);

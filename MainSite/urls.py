@@ -15,6 +15,7 @@ urlpatterns = [
     path('create_duowrap/', views.create_duowrap, name='create_duowrap'),
     path('get_users/', views.get_users, name='get_users'),
     path('get_duoWrapsId/', views.get_user_duoWraps, name='get_duoWrapsId'),
+    path('get_wrapsFromDuoWrapId/', views.get_wrapsFromDuoWrap, name='get_wrapsFromDuoWrapId'),
     path('decline_invite/', views.decline_invite, name='decline_invite'),
     path('accept_invite/', views.accept_invite, name='accept_invite'),
     path('get_user_invites/', views.get_user_invites, name='get_user_invites'),
