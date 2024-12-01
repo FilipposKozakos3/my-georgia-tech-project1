@@ -1,0 +1,65 @@
+
+function createDuoWrapElement(wrapData1, wrapData2) {
+    const tracks1 = wrapData1.top_tracks.items;
+    const artists1 = wrapData1.top_artists.items;
+    const userName1 = wrapData1.user_profile.display_name;
+    const tracks2 = wrapData2.top_tracks.items;
+    const artists2 = wrapData2.top_artists.items;
+    const userName2 = wrapData2.user_profile.display_name;
+
+    document.getElementById("nextSlide").style.display = "inline-block";
+    document.getElementById("prevSlide").style.display = "inline-block";
+
+
+    let slide1 = `<div class="slide" id="0"><h2>Hello ${userName1} and ${userName2}, welcome to your Duo Wrap</h2></div>`;
+    let slide2 = `<div class="slide" id="1"><h2>Your Top Listened to Genre is ${artists1[0].genres[0]}</h2></div>`;
+    let slide3 = `<div class="slide" id="2"><h2>Your Top 5 Listened to Genres are</h2><p>${artists1[0].genres[0]}<br>${artists1[1].genres[0]}<br>${artists1[2].genres[0]}</p></div>`;
+    let slide4 = `<div class="slide" id="3"><h2>Your Top Listened to Artist is ${artists1[0].name}</h2><img src="${artists1[0].images[2].url}" alt="Image description" width="160" height="160" /></div>`;
+    let slide5 = `<div class="slide" id="4"><h2>Your Top Listened to Artists are</h2><p>${artists1[0].name}<br><img src="${artists1[0].images[2].url}" alt="Image description" width="160" height="160" /><br>${artists1[1].name}<br><img src="${artists1[1].images[2].url}" alt="Image description" width="160" height="160" /><br>${artists1[2].name}<br><img src="${artists1[2].images[2].url}" alt="Image description" width="160" height="160" /></p></div>`;
+    let slide6 = `<div class="slide" id="5"><h2>Your Top Listened to song is ${tracks1[0].name}</h2><iframe src="https://open.spotify.com/embed/track/${tracks1[0].id}" width="300" height="80" frameborder="0" allowtransparency="true" allow="encrypted-media"></iframe></div>`;
+    let slide7 = `<div class="slide" id="6"><h2>Your Top Listened to songs are</h2><p>${tracks[0].name}<br><iframe src="https://open.spotify.com/embed/track/${tracks1[0].id}" width="300" height="80" frameborder="0" allowtransparency="true" allow="encrypted-media"></iframe><br>${tracks1[1].name}<br><iframe src="https://open.spotify.com/embed/track/${tracks1[1].id}" width="300" height="80" frameborder="0" allowtransparency="true" allow="encrypted-media"></iframe><br>${tracks1[2].name}<iframe src="https://open.spotify.com/embed/track/${tracks1[2].id}" width="300" height="80" frameborder="0" allowtransparency="true" allow="encrypted-media"></iframe><br>${tracks1[3].name}<iframe src="https://open.spotify.com/embed/track/${tracks1[3].id}" width="300" height="80" frameborder="0" allowtransparency="true" allow="encrypted-media"></iframe><br>${tracks1[4].name}<iframe src="https://open.spotify.com/embed/track/${tracks1[4].id}" width="300" height="80" frameborder="0" allowtransparency="true" allow="encrypted-media"></iframe></p></div>`;
+    let slide8 = `<div class="slide" id="7"><h2>You Listened to ${artists1.length} Unique Artists This Year!</h2></div>`;
+    let slide9 = `<div class="slide" id="8"><h2>The Total Length of your top tracks is 0 Minutes!</h2></div>`;
+    let slide10 = `<div class="slide" id="9"><h2>Gemini Insights:</h2><p>Maybe to be added</p></div>`;
+
+    // Return the entire string of slides
+    let element = slide1 + slide2 + slide3 + slide4 + slide5 + slide6 + slide7 + slide8 + slide9 + slide10;
+    return element;
+}
+
+
+// Handle slide navigation
+document.addEventListener('DOMContentLoaded', function ()  {
+    const length_slides = 10; // Updated to match total slides
+    let currSlide = 0;
+
+    window.initializeSlides = function() {
+        for(let j = 1; j < length_slides; j++){
+            const slide = document.getElementById(`${j}`);
+            if (slide) {
+                slide.style.display = "none";
+            }
+        }
+    }
+
+    window.hideSlides = function() {
+        for(let j = 0; j < length_slides; j++){
+            const slide = document.getElementById(`${j}`);
+            if (slide) {
+                slide.style.display = "none";
+            }
+        }
+    }
+
+    window.nextSlide = function (){
+        hideSlides();
+        currSlide = (currSlide + 1) % length_slides;
+        document.getElementById(`${currSlide}`).style.display = "block";
+    }
+
+    window.prevSlide = function (){
+        hideSlides();
+        currSlide = (currSlide + length_slides - 1) % length_slides;
+        document.getElementById(`${currSlide}`).style.display = "block";
+    }
+});

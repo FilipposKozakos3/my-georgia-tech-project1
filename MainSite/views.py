@@ -151,6 +151,17 @@ def get_user_wraps(request):
     return JsonResponse({'wraps': serialized_wraps})
 
 @login_required
+def get_user_duoWraps(request):
+    user_profile = request.user.profile
+    wraps1 = user_profile.duo_wraps_profile1.all()
+    wraps2 = user_profile.duo_wraps_profile2.all()
+    wrapsId = [wrap.id for wrap in wraps1]
+    wrapsId += [wrap.id for wrap in wraps2]
+    print(wrapsId)
+    return JsonResponse({'wraps': wrapsId})
+
+
+@login_required
 def get_user_wrapsId(request):
     user_profile = request.user.profile
     wraps = user_profile.wraps.all()
