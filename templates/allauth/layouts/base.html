@@ -23,115 +23,152 @@
         {% block extra_head %}
         {% endblock extra_head %}
     </head>
-    <body class="darkmode">
-        <header class="bg-gray-900 bg-opacity-80 p-4 fixed top-0 left-0 w-full z-50">
+    <style>
+        html {
+            overflow-y: scroll;
+        }
+        body {
+            font-family: "Arial", sans-serif;
+            font-weight: 600;
+            background-color: black; /* Fallback color */
+            background-image: url("{% static 'images/dark.jpg' %}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 100vh;
+            margin: 0;
+        }
+        h1 {
+            font-family: "Pacifico", cursive;
+        }
+    </style>
+    <body class="text-green-400 flex flex-col min-h-screen darkmode">
+        <!-- Header Navigation -->
+        <header
+            class="bg-gray-900 bg-opacity-80 p-4 fixed top-0 left-0 w-full z-50"
+        >
             <div class="container mx-auto flex justify-between items-center">
                 <h1 class="text-3xl font-bold text-green-500">Melody Mixer</h1>
                 <nav class="space-x-4">
-                    <a href="/" class="text-green-400 hover:text-green-500">Home</a>
-                    <a href="/generate" class="text-green-400 hover:text-green-500">Generate</a>
-                    <a href="/profile" class="text-green-400 hover:text-green-500">Account</a>
+                    <a href="/" class="text-green-400 hover:text-green-500"
+                        >Home</a
+                    >
+                    <a
+                        href="/generate"
+                        class="text-green-400 hover:text-green-500"
+                        >Generate</a
+                    >
+                    <a
+                        href="/profile"
+                        class="text-green-400 hover:text-green-500"
+                        >Account</a
+                    >
                 </nav>
             </div>
         </header>
-        {% block body %}
-            {% if messages %}
-                <div>
-                    <strong>{% trans "Messages:" %}</strong>
-                    <ul>
-                        {% for message in messages %}<li>{{ message }}</li>{% endfor %}
+        <main class="container mx-auto pt-16 pb-16 flex-grow overflow-y-auto">
+            {% block body %}
+                {% if messages %}
+                    <div class="bg-gray-800 bg-opacity-80 p-4 rounded-lg mb-6">
+                        <strong class="block text-green-500 mb-2">{% trans "Messages:" %}</strong>
+                        <ul class="space-y-2">
+                            {% for message in messages %}<li>{{ message }}</li>{% endfor %}
+                        </ul>
+                    </div>
+                {% endif %}
+                <div class="bg-gray-900 bg-opacity-80 p-6 rounded-lg mt-12 mb-8 text-center">
+                    <strong class="text-3xl font-bold text-green-500 mb-4">{% trans "Menu:" %}</strong>
+                    <ul class="space-y-2">
+                        {% if user.is_authenticated %}
+                            {% url 'user_wraps' as wraps_url_ %}
+                            {% if wraps_url_ %}
+                                <li>
+                                    <a href="{{ wraps_url_ }}" class="block px-4 py-2 text-green-400 hover:bg-gray-700 rounded-md">{% trans "Show all past Wraps" %}</a>
+                                </li>
+                            {% endif %}
+                            {% url 'link' as link_url_ %}
+                            {% if link_url_ %}
+                                <li>
+                                    <a href="{{ link_url_ }}" class="block px-4 py-2 text-green-400 hover:bg-gray-700 rounded-md">{% trans "Manage Link With Spotify Account" %}</a>
+                                </li>
+                            {% endif %}
+                            {% url 'account_email' as email_url_ %}
+                            {% if email_url_ %}
+                                <li>
+                                    <a href="{{ email_url_ }}" class="block px-4 py-2 text-green-400 hover:bg-gray-700 rounded-md">{% trans "Change Email" %}</a>
+                                </li>
+                            {% endif %}
+                            {% url 'account_change_password' as change_password_url_ %}
+                            {% if change_password_url_ %}
+                                <li>
+                                    <a href="{{ change_password_url_ }}" class="block px-4 py-2 text-green-400 hover:bg-gray-700 rounded-md">{% trans "Change Password" %}</a>
+                                </li>
+                            {% endif %}
+                            {% url 'socialaccount_connections' as connections_url_ %}
+                            {% if connections_url_ %}
+                                <li>
+                                    <a href="{{ connections_url_ }}" class="block px-4 py-2 text-green-400 hover:bg-gray-700 rounded-md">{% trans "Account Connections" %}</a>
+                                </li>
+                            {% endif %}
+                            {% url 'mfa_index' as mfa_url_ %}
+                            {% if mfa_url_ %}
+                                <li>
+                                    <a href="{{ mfa_url_ }}" class="block px-4 py-2 text-green-400 hover:bg-gray-700 rounded-md">{% trans "Two-Factor Authentication" %}</a>
+                                </li>
+                            {% endif %}
+                            {% url 'usersessions_list' as usersessions_list_url_ %}
+                            {% if usersessions_list_url_ %}
+                                <li>
+                                    <a href="{{ usersessions_list_url_ }}" class="block px-4 py-2 text-green-400 hover:bg-gray-700 rounded-md">{% trans "Sessions" %}</a>
+                                </li>
+                            {% endif %}
+                            {% url 'account_logout' as logout_url_ %}
+                            {% if logout_url_ %}
+                                <li>
+                                    <a href="{{ logout_url_ }}" class="block px-4 py-2 text-green-400 hover:bg-gray-700 rounded-md">{% trans "Sign Out" %}</a>
+                                </li>
+                            {% endif %}
+                            {% url 'delete_user' as delete_url_ %}
+                            {% if delete_url_ %}
+                                <li>
+                                    <a href="{{ delete_url_ }}" class="block px-4 py-2 text-green-400 hover:bg-gray-700 rounded-md">{% trans "Delete User" %}</a>
+                                </li>
+                            {% endif %}
+                        {% else %}
+                            {% url 'account_login' as login_url_ %}
+                            {% if login_url_ %}
+                                <li>
+                                    <a href="{{ login_url_ }}" class="block px-4 py-2 text-green-400 hover:bg-gray-700 rounded-md">{% trans "Sign In" %}</a>
+                                </li>
+                            {% endif %}
+                            {% url 'account_signup' as signup_url_ %}
+                            {% if signup_url_ %}
+                                <li>
+                                    <a href="{{ signup_url_ }}" class="block px-4 py-2 text-green-400 hover:bg-gray-700 rounded-md">{% trans "Sign Up" %}</a>
+                                </li>
+                            {% endif %}
+                        {% endif %}
                     </ul>
                 </div>
-            {% endif %}
-            <div class="bg-gray-900 bg-opacity-80 shadow-md rounded-lg border border-green-400 p-6 max-w-lg mx-auto">
-                <strong class="block text-lg font-semibold text-white-800 mb-4">{% trans "Menu:" %}</strong>
-                <ul class="space-y-2">
-                    {% if user.is_authenticated %}
-                        {% url 'user_wraps' as wraps_url_ %}
-                        {% if wraps_url_ %}
-                            <li>
-                                <a href="{{ wraps_url_ }}" class="block px-4 py-2 text-green-400 hover:bg-gray-700 rounded-md">{% trans "Show all past Wraps" %}</a>
-                            </li>
-                        {% endif %}
-                        {% url 'link' as link_url_ %}
-                        {% if link_url_ %}
-                            <li>
-                                <a href="{{ link_url_ }}" class="block px-4 py-2 text-green-400 hover:bg-gray-700 rounded-md">{% trans "Manage Link With Spotify Account" %}</a>
-                            </li>
-                        {% endif %}
-                        {% url 'account_email' as email_url_ %}
-                        {% if email_url_ %}
-                            <li>
-                                <a href="{{ email_url_ }}" class="block px-4 py-2 text-green-400 hover:bg-gray-700 rounded-md">{% trans "Change Email" %}</a>
-                            </li>
-                        {% endif %}
-                        {% url 'account_change_password' as change_password_url_ %}
-                        {% if change_password_url_ %}
-                            <li>
-                                <a href="{{ change_password_url_ }}" class="block px-4 py-2 text-green-400 hover:bg-gray-700 rounded-md">{% trans "Change Password" %}</a>
-                            </li>
-                        {% endif %}
-                        {% url 'socialaccount_connections' as connections_url_ %}
-                        {% if connections_url_ %}
-                            <li>
-                                <a href="{{ connections_url_ }}" class="block px-4 py-2 text-green-400 hover:bg-gray-700 rounded-md">{% trans "Account Connections" %}</a>
-                            </li>
-                        {% endif %}
-                        {% url 'mfa_index' as mfa_url_ %}
-                        {% if mfa_url_ %}
-                            <li>
-                                <a href="{{ mfa_url_ }}" class="block px-4 py-2 text-green-400 hover:bg-gray-700 rounded-md">{% trans "Two-Factor Authentication" %}</a>
-                            </li>
-                        {% endif %}
-                        {% url 'usersessions_list' as usersessions_list_url_ %}
-                        {% if usersessions_list_url_ %}
-                            <li>
-                                <a href="{{ usersessions_list_url_ }}" class="block px-4 py-2 text-green-400 hover:bg-gray-700 rounded-md">{% trans "Sessions" %}</a>
-                            </li>
-                        {% endif %}
-                        {% url 'account_logout' as logout_url_ %}
-                        {% if logout_url_ %}
-                            <li>
-                                <a href="{{ logout_url_ }}" class="block px-4 py-2 text-green-400 hover:bg-gray-700 rounded-md">{% trans "Sign Out" %}</a>
-                            </li>
-                        {% endif %}
-                        {% url 'delete_user' as delete_url_ %}
-                        {% if delete_url_ %}
-                            <li>
-                                <a href="{{ delete_url_ }}" class="block px-4 py-2 text-green-400 hover:bg-gray-700 rounded-md">{% trans "Delete User" %}</a>
-                            </li>
-                        {% endif %}
-                    {% else %}
-                        {% url 'account_login' as login_url_ %}
-                        {% if login_url_ %}
-                            <li>
-                                <a href="{{ login_url_ }}" class="block px-4 py-2 text-green-400 hover:bg-gray-700 rounded-md">{% trans "Sign In" %}</a>
-                            </li>
-                        {% endif %}
-                        {% url 'account_signup' as signup_url_ %}
-                        {% if signup_url_ %}
-                            <li>
-                                <a href="{{ signup_url_ }}" class="block px-4 py-2 text-green-400 hover:bg-gray-700 rounded-md">{% trans "Sign Up" %}</a>
-                            </li>
-                        {% endif %}
-                    {% endif %}
-                </ul>
-            </div>
-            {% block content %}
-            {% endblock content %}
-        {% endblock body %}
-        {% block extra_body %}
-        {% endblock extra_body %}
+                {% block content %}
+                {% endblock content %}
+            {% endblock body %}
+            {% block extra_body %}
+            {% endblock extra_body %}
+        </main>
          <!--creating a button to toggle the dark mode-->
     <button id="theme-switch">
         <!-- added both the dark and light mode icons from google fonts page-->
         <svg id="sunIcon" xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e8eaed"><path d="M480-120q-150 0-255-105T120-480q0-150 105-255t255-105q14 0 27.5 1t26.5 3q-41 29-65.5 75.5T444-660q0 90 63 153t153 63q55 0 101-24.5t75-65.5q2 13 3 26.5t1 27.5q0 150-105 255T480-120Z"/></svg>
         <svg id="moonIcon" xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e8eaed"><path d="M480-280q-83 0-141.5-58.5T280-480q0-83 58.5-141.5T480-680q83 0 141.5 58.5T680-480q0 83-58.5 141.5T480-280ZM200-440H40v-80h160v80Zm720 0H760v-80h160v80ZM440-760v-160h80v160h-80Zm0 720v-160h80v160h-80ZM256-650l-101-97 57-59 96 100-52 56Zm492 496-97-101 53-55 101 97-57 59Zm-98-550 97-101 59 57-100 96-56-52ZM154-212l101-97 55 53-97 101-59-57Z"/></svg>
     </button>
-    <footer class="bg-gray-900 bg-opacity-80 p-4 fixed bottom-0 left-0 w-full z-50">
-        <div class="container mx-auto text-center text-green-400">
-            Made with ❤️ by Team #34 in Atlanta
-        </div>
-    </footer>
+    <!-- Footer -->
+        <footer
+            class="bg-gray-900 bg-opacity-80 p-4 fixed bottom-0 left-0 w-full z-50"
+        >
+            <div class="container mx-auto text-center text-green-400">
+                Made with ❤️ by Team #34 in Atlanta
+            </div>
+        </footer>
     </body>
 </html>
