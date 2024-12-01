@@ -22,6 +22,7 @@ from django.contrib.auth.tokens import default_token_generator
 import http.client
 import urllib.parse
 import ssl
+from .models import DuoWrap, Wrap, UserProfile
 
 CLIENT_ID = 'cb674e12b17446e48403ead881e48763'
 CLIENT_SECRET = '97f73be3ce154662a9080f8c4f3520de'
@@ -298,3 +299,40 @@ def save_tokens(request):
             return JsonResponse({'error': str(e)}, status=500)
 
     return JsonResponse({'error': 'Invalid request method'}, status=405)
+
+def create_duowrap(request):
+    if request.method == 'POST':
+        data = json.loads(request.body)
+
+        userProfile1 = request.user.profile
+        userProfile2Id = data.get('userProfile2Id')
+
+        # Validate UserProfiles
+        try:
+            userProfile2 = UserProfile.objects.get(id=userProfile2Id)
+        except UserProfile.DoesNotExist:
+            return JsonResponse({'success': False, 'message': 'Invalid user profile(s)'})
+
+        # Retrieve or create Wrap objects for each user
+        wrap1 = data.get('wrap1')
+
+        # Create the DuoWrap object
+        duo_wrap = DuoWrap.objects.create(
+            wrap1=wrap1,
+            wrap2= None,
+            userProfile1=userProfile1,
+            userProfile2=userProfile2,
+            to_display=False
+        )
+
+        return JsonResponse({'success': True, 'duowrap_id': duo_wrap.id})
+
+ 
+def user_selection_view(request):
+    users = UserProfile.objects.all()  # Get all users from UserProfile model
+    return render(request, 'duoWrap.html', {'users': users})
+
+def get_users(request):
+    users = UserProfile.objects.all()
+    users_list = [{'id': user.id, 'name': user.user.username} for user in users]  # Adjust attributes
+    return JsonResponse(users_list, safe=False)

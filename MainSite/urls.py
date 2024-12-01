@@ -6,11 +6,13 @@ from .views import get_api_key
 urlpatterns = [
     path('', views.index),
     path('generate/', views.generate),
+    path('duoWrap/', views.user_selection_view),
     path('link/', views.link, name='link'),
     path('delete/', DeleteUserView.as_view(), name='delete_user'),
     path('profile/', views.profile, name='user_profile'),
     path('wraps/', views.wraps, name='user_wraps'),
     path('save_wrap/', views.save_wrap, name='save_wrap'),
+    path('get_users/', views.get_users, name='get_users'),
     path('save_tokens/', views.save_tokens, name='save_tokens'),
     path('save_accessToken/', views.save_accessToken, name='save_accessToken'),
     path('reset_accessToken/', views.reset_accessToken, name='reset_accessToken'),
