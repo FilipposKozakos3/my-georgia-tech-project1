@@ -6,7 +6,7 @@ from .views import get_api_key
 urlpatterns = [
     path('', views.index),
     path('generate/', views.generate),
-    path('duoWrap/', views.user_selection_view),
+    path('duoWrap/', views.user_selection_view, name="duo_wraps"),
     path('link/', views.link, name='link'),
     path('delete/', DeleteUserView.as_view(), name='delete_user'),
     path('profile/', views.profile, name='user_profile'),

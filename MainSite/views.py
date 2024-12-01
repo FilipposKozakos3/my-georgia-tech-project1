@@ -31,7 +31,10 @@ REDIRECT_URI = 'http://localhost:8000/link'
 def index(request):
     return render(request, 'index.html')
 
+@login_required
 def generate(request):
+     if request.user.profile.refreshToken == None:
+        return render(request, 'cantGenerate.html')
      return render(request, 'generate.html')
 
 @login_required
@@ -182,14 +185,18 @@ def get_user_accessToken(request):
                 if new_access_token:
                     user_profile.accessToken = new_access_token
                     user_profile.save()
-
+                    print("epic")
                     return JsonResponse({'accessToken': new_access_token})
                 else:
+                    print("couldnt get the token")
                     return JsonResponse({'error': 'Failed to get new access token'}, status=400)
             else:
+                print("the response from spotify was bad")
                 return JsonResponse({'error': 'Failed to refresh access token'}, status=400)
         except Exception as e:
             return JsonResponse({'error': str(e)}, status=500)
+    else:
+        return JsonResponse({'error': 'no refresh token for user'}, status = 400)
         
     #print(request.user.profile.accessToken)
     #return JsonResponse({'accessToken': accessToken})
