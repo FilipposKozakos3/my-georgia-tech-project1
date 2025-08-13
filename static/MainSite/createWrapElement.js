@@ -77,3 +77,9 @@ document.addEventListener('DOMContentLoaded', function ()  {
 
 export { createWrapElement};
 //export {getGeminiResponse};
+
+
+
+
+
+

@@ -110,3 +110,18 @@ if (window.location.hash) {
     history.replaceState(null, null, redirectUri); // Clear the hash from the URL
 }
 
+
+function redirectToAuthPage() {
+    const authUrl = 'https://accounts.spotify.com/authorize' +
+        '?response_type=code' +
+        '&client_id=' + encodeURIComponent(clientId) +
+        '&scope=' + encodeURIComponent(scopes.join(' ')) +
+        '&redirect_uri=' + encodeURIComponent(redirectUri);
+    window.location = authUrl;
+}
+
+if (!authCode) {
+    document.getElementById('loginBtn').addEventListener('click', redirectToAuthPage);
+}
+
+
